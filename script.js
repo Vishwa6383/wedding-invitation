@@ -141,7 +141,7 @@ document.getElementById("rsvpForm").addEventListener("submit", async function(e)
 
 async function shareInvitation() {
 
-    const invitationURL = "https://your-wedding-website.com";
+    const invitationURL = "https://vishwa6383.github.io/wedding-invitation/";
 
     const shareData = {
         title: "Wedding Invitation | Janardhana & Ishwaryaa",
