@@ -134,42 +134,44 @@ document.getElementById("rsvpForm").addEventListener("submit", async function(e)
 });
 
 
-// WHATSAPP INVITATION SHARING
-
 
 // WEDDING INVITATION SHARING
 
+
 async function shareInvitation() {
 
-    const invitationURL = "https://vishwa6383.github.io/wedding-invitation/";
+    const invitationURL =
+        "https://vishwa6383.github.io/wedding-invitation/";
 
     const shareData = {
+
         title: "Wedding Invitation | Janardhana & Ishwaryaa",
 
         text:
-            "❤️ You are cordially invited to celebrate the wedding of Janardhana & Ishwaryaa!\n\n" +
+            "❤️ You are cordially invited to the wedding of Janardhana & Ishwaryaa!\n\n" +
             "📅 11 March 2027\n" +
             "📍 Sri Sakthi Murugan Mandabam, Karur\n\n" +
-            "We look forward to celebrating with you!\n\n",
+            "We look forward to celebrating with you!",
 
         url: invitationURL
+
     };
 
     try {
 
-        // Check whether native sharing is supported
-        if (navigator.share && navigator.canShare(shareData)) {
+        if (navigator.share &&
+            navigator.canShare &&
+            navigator.canShare(shareData)) {
 
             await navigator.share(shareData);
 
         } else {
 
-            // Fallback: Copy invitation link
             await navigator.clipboard.writeText(
-                shareData.text + invitationURL
+                shareData.text + "\n\n" + invitationURL
             );
 
-            alert("Invitation link copied! Share it with your friends and family ❤️");
+            alert("Wedding invitation link copied successfully! ❤️");
 
         }
 
@@ -179,7 +181,7 @@ async function shareInvitation() {
 
             console.error("Sharing failed:", error);
 
-            alert("Unable to share the invitation. Please try again.");
+            alert("Unable to share. Please try again.");
 
         }
 
