@@ -438,6 +438,26 @@ footer p {
     }
 }
 
+/* FORCE ALL WEDDING EVENT IMAGES TO SAME SIZE */
+
+.events .event-container .event-card img.event-image {
+    width: 120px !important;
+    height: 120px !important;
+    min-width: 120px !important;
+    max-width: 120px !important;
+    object-fit: cover !important;
+    display: block !important;
+    margin: 0 auto 15px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+}
+
+/* Center image and event content */
+.events .event-card {
+    text-align: center !important;
+    overflow: hidden;
+}
+
     
 }
 }
