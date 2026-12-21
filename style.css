@@ -1,0 +1,397 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff8e7;
+    color: #641e16;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --maroon: #641e16;
+    --gold: #c49a45;
+    --cream: #fff8e7;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ENVELOPE SCREEN */
+
+.envelope-screen {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle, #8c342b, #3e100d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.envelope {
+    width: 100%;
+    max-width: 520px;
+    min-height: 580px;
+    padding: 55px 25px;
+    background: var(--cream);
+    border: 8px double var(--gold);
+    outline: 2px solid var(--gold);
+    outline-offset: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 20px 60px #0008;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.ganesha {
+    font-size: 55px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.small-heading,
+.blessing {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.envelope h1,
+.card h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    margin: 20px 0;
+}
+
+.envelope h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: var(--maroon);
+    margin: 25px 0;
+}
+
+.envelope h2 span {
+    color: var(--gold);
+}
+
+.gold-line {
+    width: 140px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+.open-btn,
+.gold-btn {
+    display: inline-block;
+    background: var(--maroon);
+    color: #fff;
+    border: 1px solid var(--gold);
+    padding: 15px 30px;
+    margin-top: 25px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.open-btn:hover,
+.gold-btn:hover {
+    background: var(--gold);
+    color: var(--maroon);
+    transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    background:
+        linear-gradient(#3d100dcc, #3d100dcc),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600')
+        center/cover;
+    color: var(--cream);
+}
+
+.hero-content h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 12vw, 110px);
+    font-weight: 400;
+}
+
+.hero-content .and {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: var(--gold);
+}
+
+.intro {
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.invite-text {
+    max-width: 400px;
+    margin: 20px auto;
+    line-height: 1.9;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 5vw, 38px);
+    margin-bottom: 40px;
+    color: var(--maroon);
+}
+
+/* INVITATION CARD */
+
+.invitation {
+    background: #f3e5c8;
+}
+
+.card {
+    max-width: 700px;
+    margin: auto;
+    padding: 55px 35px;
+    background: var(--cream);
+    border: 7px double var(--gold);
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+    box-shadow: 0 10px 40px #641e1620;
+}
+
+.card p {
+    line-height: 2;
+}
+
+.card h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+.card .and {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+    background: var(--maroon);
+    color: var(--cream);
+}
+
+.countdown-section h2 {
+    color: var(--gold);
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.time-box {
+    min-width: 110px;
+    padding: 25px;
+    border: 1px solid var(--gold);
+}
+
+.time-box span {
+    font-size: 40px;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+}
+
+.time-box p {
+    margin-top: 8px;
+}
+
+/* EVENTS */
+
+.event-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.event-card {
+    padding: 35px 20px;
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    transition: .3s;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px #641e1620;
+}
+
+.event-card h3 {
+    font-family: 'Cinzel', serif;
+    margin: 15px 0;
+}
+
+.event-icon {
+    font-size: 40px;
+}
+
+/* GALLERY */
+
+.gallery-section {
+    background: #f3e5c8;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border: 5px solid var(--cream);
+    outline: 1px solid var(--gold);
+    transition: .4s;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+/* RSVP */
+
+.rsvp {
+    background: #f3e5c8;
+}
+
+.rsvp form {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rsvp input,
+.rsvp select,
+.rsvp textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--gold);
+    background: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    outline-color: var(--gold);
+}
+
+.rsvp textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.rsvp button {
+    width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--cream);
+    background: var(--maroon);
+}
+
+footer h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+footer p {
+    margin: 12px 0;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .envelope {
+        min-height: 500px;
+    }
+
+    .envelope h2 {
+        font-size: 42px;
+    }
+
+    .hero-content h1 {
+        font-size: 65px;
+    }
+
+    .card {
+        padding: 35px 18px;
+    }
+
+    .card h1 {
+        font-size: 48px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        height: 260px;
+    }
+
+    .time-box {
+        min-width: 125px;
+    }
+
+}
