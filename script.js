@@ -147,44 +147,38 @@ async function shareInvitation() {
         title: "Wedding Invitation | Janardhana & Ishwaryaa",
 
         text:
-            "❤️ You are cordially invited to celebrate the wedding of Janardhana & Ishwaryaa!\n\n" +
+            "❤️ You are cordially invited to the wedding of Janardhana & Ishwaryaa!\n\n" +
             "📅 11 March 2027\n" +
             "📍 Sri Sakthi Murugan Mandabam, Karur\n\n" +
-            "We look forward to celebrating with you!\n\n",
+            "We look forward to celebrating with you!",
 
         url: invitationURL
     };
 
     try {
 
-        // Check whether native sharing is supported
-        if (navigator.share && navigator.canShare(shareData)) {
+        if (navigator.share) {
 
             await navigator.share(shareData);
 
         } else {
 
-            // Fallback: Copy invitation link
             await navigator.clipboard.writeText(
-                shareData.text + invitationURL
+                shareData.text + "\n\n" + invitationURL
             );
 
-            alert("Invitation link copied! Share it with your friends and family ❤️");
+            alert("Invitation link copied successfully! ❤️");
 
         }
 
     } catch (error) {
 
         if (error.name !== "AbortError") {
-
             console.error("Sharing failed:", error);
-
-            alert("Unable to share the invitation. Please try again.");
-
+            alert("Unable to share. Please try again.");
         }
 
     }
 
 }
-
 
