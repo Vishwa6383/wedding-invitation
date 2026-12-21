@@ -136,49 +136,23 @@ document.getElementById("rsvpForm").addEventListener("submit", async function(e)
 
 // WHATSAPP INVITATION SHARING
 
+function shareInvitation() {
 
-// WEDDING INVITATION SHARING
+    const invitationURL =
+        "https://vishwa6383.github.io/wedding-invitation/";
 
-async function shareInvitation() {
+    const message =
+        "❤️ You are cordially invited to the wedding of Janardhana & Ishwaryaa!\n\n" +
+        "📅 11 March 2027\n" +
+        "⏰ 5:00 AM onwards\n" +
+        "📍 Sri Sakthi Murugan Mandabam, Karur\n\n" +
+        "We look forward to celebrating with you!\n\n" +
+        invitationURL;
 
-    const invitationURL = "https://vishwa6383.github.io/wedding-invitation/";
+    const whatsappURL =
+        "https://wa.me/?text=" + encodeURIComponent(message);
 
-    const shareData = {
-        title: "Wedding Invitation | Janardhana & Ishwaryaa",
-
-        text:
-            "❤️ You are cordially invited to the wedding of Janardhana & Ishwaryaa!\n\n" +
-            "📅 11 March 2027\n" +
-            "📍 Sri Sakthi Murugan Mandabam, Karur\n\n" +
-            "We look forward to celebrating with you!",
-
-        url: invitationURL
-    };
-
-    try {
-
-        if (navigator.share) {
-
-            await navigator.share(shareData);
-
-        } else {
-
-            await navigator.clipboard.writeText(
-                shareData.text + "\n\n" + invitationURL
-            );
-
-            alert("Invitation link copied successfully! ❤️");
-
-        }
-
-    } catch (error) {
-
-        if (error.name !== "AbortError") {
-            console.error("Sharing failed:", error);
-            alert("Unable to share. Please try again.");
-        }
-
-    }
+    window.open(whatsappURL, "_blank");
 
 }
 
