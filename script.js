@@ -2,7 +2,7 @@
 // =====================================================
 // JANARDHANAN & ISHWARYA
 // WEDDING INVITATION WEBSITE
-// COMPLETE JAVASCRIPT
+// COMPLETE UPDATED JAVASCRIPT
 // =====================================================
 
 
@@ -19,12 +19,15 @@ const WEDDING_DATE =
 const FORMSPREE_ENDPOINT =
     "https://formspree.io/f/mjyraebo";
 
-// Leave blank until you confirm the organiser's number.
-// Include country code 91 without + or spaces.
+// Add the organiser's WhatsApp number when confirmed.
+// Country code 91, without + or spaces.
 const WEDDING_CONTACT_NUMBER = "";
 
 const VENUE =
     "Sri Sakthi Murugan Mandabam, Vennamalai, Karur, Tamil Nadu, India";
+
+const QR_API =
+    "https://api.qrserver.com/v1/create-qr-code/";
 
 
 // =====================================================
@@ -32,6 +35,7 @@ const VENUE =
 // =====================================================
 
 const EVENTS = {
+
     pandhakkal: {
         title: "Pandhakkaal Ceremony",
         start: "20270308T063000",
@@ -55,6 +59,7 @@ const EVENTS = {
         start: "20270311T110000",
         end: "20270311T133000"
     }
+
 };
 
 
@@ -65,6 +70,7 @@ const EVENTS = {
 const translations = {
 
     en: {
+
         navHome: "Home",
         navInvitation: "Invitation",
         navItinerary: "Itinerary",
@@ -72,45 +78,84 @@ const translations = {
         navVenue: "Venue",
         navRSVP: "RSVP",
 
+        heroKicker: "WITH THE BLESSINGS OF OUR FAMILIES",
+        heroSubtitle: "Together with our families, we invite you to celebrate our wedding.",
         heroLocation: "Karur, Tamil Nadu",
+        heroButton: "View Invitation",
 
-        countdownTitle: "Counting Down to Forever",
-        countdownDays: "Days",
-        countdownHours: "Hours",
-        countdownMinutes: "Minutes",
-        countdownSeconds: "Seconds",
+        invitationKicker: "THE WEDDING INVITATION",
+        invitationTitle: "With Love and Blessings",
+        invitationGreeting: "Together with our families",
+        invitationMessage: "With immense joy and the blessings of our elders, we cordially invite you to grace the auspicious occasion of our wedding and bless us as we begin our journey together.",
+        groomFamily: "Groom's Family",
+        brideFamily: "Bride's Family",
+        weddingDateLabel: "Wedding Ceremony",
+        venueHeldAt: "The celebrations will be held at",
+        downloadInvitation: "Download Invitation PDF",
 
-        invitationTitle: "Together With Our Families",
-        invitationDescription:
-            "We joyfully invite you to celebrate our wedding.",
+        countdownKicker: "COUNTING THE MOMENTS",
+        countdownTitle: 'Until We Say "I Do"',
+        days: "Days",
+        hours: "Hours",
+        minutes: "Minutes",
+        seconds: "Seconds",
 
-        addCalendar: "Add to Calendar",
+        itineraryKicker: "SAVE THE DATES",
+        itineraryTitle: "Wedding Itinerary",
+        itineraryDescription: "Join us for the celebrations and special moments.",
 
-        eventsDescription:
-            "A collection of beautiful moments and celebrations.",
+        pandhakkalTitle: "Pandhakkaal Ceremony",
+        pandhakkalDescription: "An auspicious beginning to our wedding celebrations.",
 
+        engagementTitle: "Engagement Ceremony",
+        engagementDescription: "A beautiful celebration of our togetherness.",
+
+        muhurthamTitle: "Muhurtham",
+        muhurthamDescription: "The sacred wedding ceremony as we begin our life together.",
+
+        receptionTitle: "Wedding Reception",
+        receptionDescription: "Celebrate our special day with your presence and blessings.",
+
+        eventsKicker: "OUR CELEBRATIONS",
+        eventsTitle: "Moments to Remember",
+        eventsDescription: "A glimpse of the special moments leading up to our wedding.",
         viewPhoto: "View Photo",
-        weddingDay: "Wedding Day",
 
-        venueHeldAt: "The celebration will be held at",
-        venueAddress: VENUE,
+        venueKicker: "JOIN US",
+        venueTitle: "The Wedding Venue",
 
+        rsvpKicker: "WE WOULD LOVE TO SEE YOU",
+        rsvpTitle: "Kindly Confirm Your Presence",
+        rsvpDescription: "Your presence will make our celebration even more special.",
+
+        guestNameLabel: "Your Name",
+        guestPhoneLabel: "Phone Number",
+        attendanceLabel: "Will you be attending?",
         guestCountLabel: "Number of Guests",
-        attendanceLabel: "Will you attend?",
+        messageLabel: "Message (Optional)",
 
-        whatsappContact: "Contact Us on WhatsApp",
+        selectAttendance: "Select an option",
+        accept: "Joyfully Accept",
+        decline: "Regretfully Decline",
 
-        printKicker: "Wedding Invitation",
-        printInvite: "Together With Our Families",
+        submitRSVP: "Submit RSVP",
 
-        withLove: "With Love",
+        contactTitle: "Your Presence Is Our Greatest Gift",
+        contactDescription: "We look forward to celebrating this special occasion with you.",
+        whatsappContact: "Contact on WhatsApp",
+        shareInvitation: "Share Invitation",
 
-        submitButton: "Submit RSVP",
-        attending: "Joyfully Accepts",
-        notAttending: "Regretfully Declines"
+        printKicker: "WITH THE BLESSINGS OF OUR FAMILIES",
+        printInvite: "Together with our families, we cordially invite you to grace the auspicious occasion of our wedding and bless us as we begin our journey together.",
+
+        qrTitle: "Scan & Join Us",
+        qrDescription: "Scan this QR code to open our wedding invitation."
+
     },
 
+
     ta: {
+
         navHome: "முகப்பு",
         navInvitation: "அழைப்பிதழ்",
         navItinerary: "நிகழ்ச்சி நிரல்",
@@ -118,43 +163,81 @@ const translations = {
         navVenue: "திருமண மண்டபம்",
         navRSVP: "வருகையை உறுதிப்படுத்த",
 
+        heroKicker: "எங்கள் குடும்பத்தினரின் ஆசீர்வாதத்துடன்",
+        heroSubtitle: "எங்கள் திருமண விழாவில் கலந்து கொண்டு சிறப்பிக்க அன்புடன் அழைக்கிறோம்.",
         heroLocation: "கரூர், தமிழ்நாடு",
+        heroButton: "அழைப்பிதழைப் பார்க்க",
 
-        countdownTitle: "திருமணத்திற்கு இன்னும்",
-        countdownDays: "நாட்கள்",
-        countdownHours: "மணிநேரம்",
-        countdownMinutes: "நிமிடங்கள்",
-        countdownSeconds: "விநாடிகள்",
-
-        invitationTitle: "எங்கள் குடும்பத்தினருடன்",
-        invitationDescription:
-            "எங்கள் திருமண விழாவில் கலந்து கொண்டு சிறப்பிக்க அன்புடன் அழைக்கிறோம்.",
-
-        addCalendar: "நாட்காட்டியில் சேர்க்க",
-
-        eventsDescription:
-            "எங்கள் அழகான தருணங்களும் கொண்டாட்டங்களும்.",
-
-        viewPhoto: "புகைப்படத்தைப் பார்க்க",
-        weddingDay: "திருமண நாள்",
-
+        invitationKicker: "திருமண அழைப்பிதழ்",
+        invitationTitle: "அன்புடனும் ஆசீர்வாதத்துடனும்",
+        invitationGreeting: "எங்கள் குடும்பத்தினருடன்",
+        invitationMessage: "எங்கள் பெரியோர்களின் ஆசீர்வாதத்துடன் நடைபெறவுள்ள எங்கள் திருமண விழாவில் கலந்து கொண்டு மணமக்களை வாழ்த்த அன்புடன் அழைக்கிறோம்.",
+        groomFamily: "மணமகன் குடும்பத்தினர்",
+        brideFamily: "மணமகள் குடும்பத்தினர்",
+        weddingDateLabel: "திருமண விழா",
         venueHeldAt: "திருமணம் நடைபெறும் இடம்",
-        venueAddress: VENUE,
+        downloadInvitation: "அழைப்பிதழைப் பதிவிறக்க",
 
-        guestCountLabel: "விருந்தினர்களின் எண்ணிக்கை",
+        countdownKicker: "இனிய நாளுக்கான காத்திருப்பு",
+        countdownTitle: "திருமணத்திற்கு இன்னும்",
+        days: "நாட்கள்",
+        hours: "மணிநேரம்",
+        minutes: "நிமிடங்கள்",
+        seconds: "விநாடிகள்",
+
+        itineraryKicker: "தேதிகளைக் குறித்து வைத்துக் கொள்ளுங்கள்",
+        itineraryTitle: "திருமண நிகழ்ச்சி நிரல்",
+        itineraryDescription: "எங்கள் திருமணக் கொண்டாட்டங்களில் கலந்து கொள்ளுங்கள்.",
+
+        pandhakkalTitle: "பந்தக்கால் விழா",
+        pandhakkalDescription: "எங்கள் திருமணக் கொண்டாட்டங்களின் மங்களகரமான தொடக்கம்.",
+
+        engagementTitle: "நிச்சயதார்த்த விழா",
+        engagementDescription: "எங்கள் இணைவைக் கொண்டாடும் அழகான தருணம்.",
+
+        muhurthamTitle: "திருமண முகூர்த்தம்",
+        muhurthamDescription: "எங்கள் வாழ்க்கைப் பயணத்தைத் தொடங்கும் புனிதமான திருமண நிகழ்வு.",
+
+        receptionTitle: "திருமண வரவேற்பு",
+        receptionDescription: "உங்கள் வருகையாலும் ஆசீர்வாதத்தாலும் எங்கள் மகிழ்ச்சியில் பங்குகொள்ளுங்கள்.",
+
+        eventsKicker: "எங்கள் கொண்டாட்டங்கள்",
+        eventsTitle: "நினைவில் நிற்கும் தருணங்கள்",
+        eventsDescription: "எங்கள் திருமணத்தை முன்னிட்டு நடைபெறும் சிறப்பான தருணங்கள்.",
+        viewPhoto: "புகைப்படத்தைப் பார்க்க",
+
+        venueKicker: "அன்புடன் அழைக்கிறோம்",
+        venueTitle: "திருமண மண்டபம்",
+
+        rsvpKicker: "உங்கள் வருகையை எதிர்பார்க்கிறோம்",
+        rsvpTitle: "உங்கள் வருகையை உறுதிப்படுத்துங்கள்",
+        rsvpDescription: "உங்கள் வருகை எங்கள் கொண்டாட்டத்தை மேலும் சிறப்பாக்கும்.",
+
+        guestNameLabel: "உங்கள் பெயர்",
+        guestPhoneLabel: "தொலைபேசி எண்",
         attendanceLabel: "நிகழ்ச்சியில் கலந்து கொள்வீர்களா?",
+        guestCountLabel: "விருந்தினர்களின் எண்ணிக்கை",
+        messageLabel: "செய்தி (விருப்பத்திற்கேற்ப)",
 
+        selectAttendance: "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
+        accept: "மகிழ்ச்சியுடன் வருகிறோம்",
+        decline: "வர இயலாததற்கு வருந்துகிறோம்",
+
+        submitRSVP: "பதிவைச் சமர்ப்பிக்க",
+
+        contactTitle: "உங்கள் வருகையே எங்களுக்குப் பெரும் பரிசு",
+        contactDescription: "இந்தச் சிறப்பான நாளை உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம்.",
         whatsappContact: "WhatsApp மூலம் தொடர்பு கொள்ள",
+        shareInvitation: "அழைப்பிதழைப் பகிரவும்",
 
-        printKicker: "திருமண அழைப்பிதழ்",
-        printInvite: "எங்கள் குடும்பத்தினருடன்",
+        printKicker: "எங்கள் குடும்பத்தினரின் ஆசீர்வாதத்துடன்",
+        printInvite: "எங்கள் திருமண விழாவில் கலந்து கொண்டு மணமக்களை வாழ்த்த அன்புடன் அழைக்கிறோம்.",
 
-        withLove: "அன்புடன்",
+        qrTitle: "ஸ்கேன் செய்து அழைப்பிதழைப் பார்க்கவும்",
+        qrDescription: "எங்கள் திருமண அழைப்பிதழைப் பார்க்க இந்த QR குறியீட்டை ஸ்கேன் செய்யவும்."
 
-        submitButton: "பதிவை சமர்ப்பிக்க",
-        attending: "மகிழ்ச்சியுடன் வருகிறோம்",
-        notAttending: "வர இயலாததற்கு வருந்துகிறோம்"
     }
+
 };
 
 
@@ -163,6 +246,7 @@ const translations = {
 // =====================================================
 
 let currentLanguage = "en";
+
 
 function translatePage(language) {
 
@@ -181,7 +265,9 @@ function translatePage(language) {
         if (translatedText !== undefined) {
             element.textContent = translatedText;
         }
+
     });
+
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
 
@@ -192,15 +278,20 @@ function translatePage(language) {
         if (translatedText !== undefined) {
             element.placeholder = translatedText;
         }
+
     });
+
 
     const languageButton =
         document.getElementById("languageToggle");
 
     if (languageButton) {
+
         languageButton.textContent =
             language === "en" ? "தமிழ்" : "English";
+
     }
+
 
     document.body.classList.toggle(
         "tamil-language",
@@ -208,11 +299,13 @@ function translatePage(language) {
     );
 
     updateWhatsAppLink();
+
 }
 
 
 const languageToggle =
     document.getElementById("languageToggle");
+
 
 if (languageToggle) {
 
@@ -222,7 +315,9 @@ if (languageToggle) {
             currentLanguage === "en" ? "ta" : "en";
 
         translatePage(nextLanguage);
+
     });
+
 }
 
 
@@ -255,12 +350,16 @@ function openInvitation() {
 
         revealElements();
 
+        updateScrollProgress();
+
     }, 700);
+
 }
 
 
 const openInvitationButton =
     document.getElementById("openInvitationButton");
+
 
 if (openInvitationButton) {
 
@@ -268,6 +367,7 @@ if (openInvitationButton) {
         "click",
         openInvitation
     );
+
 }
 
 
@@ -292,12 +392,14 @@ function updateCountdown() {
     const secondsElement =
         document.getElementById("seconds");
 
+
     if (
         !daysElement ||
         !hoursElement ||
         !minutesElement ||
         !secondsElement
     ) return;
+
 
     if (distance <= 0) {
 
@@ -307,7 +409,9 @@ function updateCountdown() {
         secondsElement.textContent = "00";
 
         return;
+
     }
+
 
     const days =
         Math.floor(distance / (1000 * 60 * 60 * 24));
@@ -321,6 +425,7 @@ function updateCountdown() {
     const seconds =
         Math.floor((distance / 1000) % 60);
 
+
     daysElement.textContent =
         String(days).padStart(2, "0");
 
@@ -332,7 +437,9 @@ function updateCountdown() {
 
     secondsElement.textContent =
         String(seconds).padStart(2, "0");
+
 }
+
 
 updateCountdown();
 
@@ -345,19 +452,15 @@ setInterval(updateCountdown, 1000);
 
 function googleCalendarURL(event) {
 
-    const start =
-        event.start + "Z";
-
-    const end =
-        event.end + "Z";
-
     const params = new URLSearchParams({
 
         action: "TEMPLATE",
 
         text: event.title,
 
-        dates: `${start}/${end}`,
+        dates: `${event.start}/${event.end}`,
+
+        ctz: "Asia/Kolkata",
 
         details:
             "Janardhanan & Ishwarya Wedding Celebration",
@@ -366,14 +469,20 @@ function googleCalendarURL(event) {
 
     });
 
+
     return (
         "https://calendar.google.com/calendar/render?" +
         params.toString()
     );
+
 }
 
 
-document.querySelectorAll("[data-calendar]").forEach(button => {
+// Only Google Calendar buttons use this handler.
+
+document.querySelectorAll(
+    "[data-calendar-type='google']"
+).forEach(button => {
 
     button.addEventListener("click", () => {
 
@@ -385,15 +494,14 @@ document.querySelectorAll("[data-calendar]").forEach(button => {
 
         if (!event) return;
 
-        const calendarURL =
-            googleCalendarURL(event);
-
         window.open(
-            calendarURL,
+            googleCalendarURL(event),
             "_blank",
             "noopener,noreferrer"
         );
+
     });
+
 });
 
 
@@ -407,27 +515,46 @@ function downloadCalendarFile(key) {
 
     if (!event) return;
 
+
+    const timestamp =
+        new Date().toISOString()
+            .replace(/[-:]/g, "")
+            .replace(/\.\d{3}/, "");
+
+
     const icsContent = [
+
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "PRODID:-//Janardhanan and Ishwarya//Wedding//EN",
         "CALSCALE:GREGORIAN",
         "BEGIN:VEVENT",
+
         `UID:${key}-wedding-2027@wedding-invitation`,
-        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
+
+        `DTSTAMP:${timestamp}`,
+
         `DTSTART;TZID=Asia/Kolkata:${event.start}`,
+
         `DTEND;TZID=Asia/Kolkata:${event.end}`,
+
         `SUMMARY:${event.title}`,
+
         `LOCATION:${VENUE.replace(/,/g, "\\,")}`,
+
         "DESCRIPTION:Janardhanan and Ishwarya Wedding Celebration",
+
         "END:VEVENT",
         "END:VCALENDAR"
+
     ].join("\r\n");
+
 
     const blob = new Blob(
         [icsContent],
         { type: "text/calendar;charset=utf-8" }
     );
+
 
     const url =
         URL.createObjectURL(blob);
@@ -446,12 +573,12 @@ function downloadCalendarFile(key) {
 
     link.remove();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
 }
 
 
-// Supports optional ICS buttons if you add
-// data-calendar-type="ics" to your HTML.
+// Only ICS buttons use this handler.
 
 document.querySelectorAll(
     "[data-calendar-type='ics']"
@@ -462,7 +589,9 @@ document.querySelectorAll(
         downloadCalendarFile(
             button.dataset.calendar
         );
+
     });
+
 });
 
 
@@ -486,11 +615,13 @@ function openLightbox(imagePath) {
 
     lightboxImage.src = imagePath;
 
-    lightbox.classList.add("active");
+    // Matches the updated CSS selector #lightbox.open
+    lightbox.classList.add("open");
 
     lightbox.setAttribute("aria-hidden", "false");
 
     document.body.style.overflow = "hidden";
+
 }
 
 
@@ -498,7 +629,7 @@ function closeLightbox() {
 
     if (!lightbox) return;
 
-    lightbox.classList.remove("active");
+    lightbox.classList.remove("open");
 
     lightbox.setAttribute("aria-hidden", "true");
 
@@ -507,6 +638,7 @@ function closeLightbox() {
     if (lightboxImage) {
         lightboxImage.src = "";
     }
+
 }
 
 
@@ -515,7 +647,9 @@ document.querySelectorAll("[data-lightbox]").forEach(button => {
     button.addEventListener("click", () => {
 
         openLightbox(button.dataset.lightbox);
+
     });
+
 });
 
 
@@ -525,6 +659,7 @@ if (lightboxClose) {
         "click",
         closeLightbox
     );
+
 }
 
 
@@ -535,7 +670,9 @@ if (lightbox) {
         if (event.target === lightbox) {
             closeLightbox();
         }
+
     });
+
 }
 
 
@@ -544,73 +681,111 @@ document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
         closeLightbox();
     }
+
 });
 
 
-// =====================================
-// QR CODE GENERATION
-// =====================================
+// =====================================================
+// 10. QR CODE GENERATION AND DOWNLOAD
+// =====================================================
 
-const INVITATION_URL =
-    "https://vishwa6383.github.io/wedding-invitation/";
+function getQRCodeURL(size = 300) {
 
-const QR_API =
-    "https://api.qrserver.com/v1/create-qr-code/";
+    return (
+        QR_API +
+        "?size=" + size + "x" + size +
+        "&format=png" +
+        "&data=" +
+        encodeURIComponent(INVITATION_URL)
+    );
 
-const qrImageURL =
-    QR_API +
-    "?size=300x300&data=" +
-    encodeURIComponent(INVITATION_URL);
-
-// Generate QR code
-function generateQRCode() {
-
-    const qrImage = document.getElementById("invitationQR");
-    const printQR = document.getElementById("printQR");
-
-    if (qrImage) {
-        qrImage.src = qrImageURL;
-    }
-
-    if (printQR) {
-        printQR.src = qrImageURL;
-    }
 }
 
+
+function generateQRCode() {
+
+    const qrImage =
+        document.getElementById("invitationQR");
+
+    const printQR =
+        document.getElementById("printQR");
+
+    const qrURL =
+        getQRCodeURL(300);
+
+
+    if (qrImage) {
+
+        qrImage.src = qrURL;
+
+        qrImage.alt =
+            "QR code for Janardhanan and Ishwarya's wedding invitation";
+
+    }
+
+
+    if (printQR) {
+
+        printQR.src = qrURL;
+
+        printQR.alt =
+            "Wedding invitation QR code";
+
+    }
+
+}
+
+
 // Download QR code
+
 const downloadQRButton =
     document.getElementById("downloadQR");
 
+
 if (downloadQRButton) {
 
-    downloadQRButton.addEventListener("click", async function () {
+    downloadQRButton.addEventListener("click", async () => {
+
+        const qrURL =
+            getQRCodeURL(600);
 
         try {
 
-            const response = await fetch(qrImageURL);
+            const response =
+                await fetch(qrURL);
 
             if (!response.ok) {
-                throw new Error("QR download failed");
+                throw new Error("QR image could not be downloaded.");
             }
 
-            const blob = await response.blob();
+            const blob =
+                await response.blob();
 
-            const downloadURL = URL.createObjectURL(blob);
+            const downloadURL =
+                URL.createObjectURL(blob);
 
-            const link = document.createElement("a");
+            const link =
+                document.createElement("a");
 
             link.href = downloadURL;
-            link.download = "Janardhanan-Ishwarya-Wedding-QR.png";
+
+            link.download =
+                "Janardhanan-Ishwarya-Wedding-QR.png";
 
             document.body.appendChild(link);
+
             link.click();
+
             link.remove();
 
-            URL.revokeObjectURL(downloadURL);
+            setTimeout(() => {
+                URL.revokeObjectURL(downloadURL);
+            }, 1000);
 
         } catch (error) {
 
-            window.open(qrImageURL, "_blank");
+            // Fallback if the QR service blocks direct downloading.
+            window.open(qrURL, "_blank", "noopener,noreferrer");
 
         }
 
@@ -618,8 +793,6 @@ if (downloadQRButton) {
 
 }
 
-// Generate QR when page loads
-generateQRCode();
 
 // =====================================================
 // 11. PRINT / DOWNLOAD INVITATION AS PDF
@@ -641,10 +814,13 @@ if (downloadInvitation) {
             window.print();
 
             return;
+
         }
+
 
         const printWindow =
             window.open("", "_blank");
+
 
         if (!printWindow) {
 
@@ -653,7 +829,9 @@ if (downloadInvitation) {
             );
 
             return;
+
         }
+
 
         const stylesheets = Array.from(
             document.querySelectorAll('link[rel="stylesheet"]')
@@ -663,11 +841,17 @@ if (downloadInvitation) {
 
         }).join("\n");
 
+
         const printHTML = `
+
             <!DOCTYPE html>
+
             <html lang="en">
+
             <head>
+
                 <meta charset="UTF-8">
+
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
                 <title>Janardhanan & Ishwarya Wedding Invitation</title>
@@ -675,15 +859,21 @@ if (downloadInvitation) {
                 ${stylesheets}
 
                 <style>
+
                     @page {
-                        size: A4;
-                        margin: 12mm;
+                        size: A5 portrait;
+                        margin: 8mm;
                     }
 
+                    html,
                     body {
                         background: #ffffff !important;
                         margin: 0 !important;
                         padding: 0 !important;
+                    }
+
+                    body {
+                        min-height: auto !important;
                     }
 
                     body * {
@@ -713,12 +903,8 @@ if (downloadInvitation) {
                         print-color-adjust: exact !important;
                     }
 
-                    @media print {
-                        body {
-                            margin: 0 !important;
-                        }
-                    }
                 </style>
+
             </head>
 
             <body>
@@ -726,16 +912,41 @@ if (downloadInvitation) {
                 ${printCard.outerHTML}
 
                 <script>
+
                     window.onload = function() {
-                        setTimeout(function() {
-                            window.print();
-                        }, 800);
+
+                        const qr = document.getElementById("printQR");
+
+                        function startPrint() {
+
+                            setTimeout(function() {
+                                window.print();
+                            }, 500);
+
+                        }
+
+                        if (qr && !qr.complete) {
+
+                            qr.onload = startPrint;
+
+                            qr.onerror = startPrint;
+
+                        } else {
+
+                            startPrint();
+
+                        }
+
                     };
+
                 <\/script>
 
             </body>
+
             </html>
+
         `;
+
 
         printWindow.document.open();
 
@@ -744,6 +955,7 @@ if (downloadInvitation) {
         printWindow.document.close();
 
     });
+
 }
 
 
@@ -770,19 +982,27 @@ if (rsvpForm) {
         const originalButtonText =
             submitButton ? submitButton.textContent : "";
 
+
         if (submitButton) {
 
             submitButton.disabled = true;
 
-            submitButton.textContent = "Submitting...";
+            submitButton.textContent =
+                currentLanguage === "ta"
+                    ? "சமர்ப்பிக்கப்படுகிறது..."
+                    : "Submitting...";
+
         }
+
 
         if (formMessage) {
 
             formMessage.textContent = "";
 
             formMessage.className = "";
+
         }
+
 
         try {
 
@@ -800,6 +1020,7 @@ if (rsvpForm) {
                 }
             );
 
+
             if (!response.ok) {
 
                 const result =
@@ -809,7 +1030,9 @@ if (rsvpForm) {
                     result.errors?.map(error => error.message).join(", ") ||
                     "Unable to submit your RSVP."
                 );
+
             }
+
 
             if (formMessage) {
 
@@ -819,9 +1042,12 @@ if (rsvpForm) {
                         : "Thank you! Your RSVP has been submitted successfully.";
 
                 formMessage.className = "success-message";
+
             }
 
+
             rsvpForm.reset();
+
 
         } catch (error) {
 
@@ -833,9 +1059,11 @@ if (rsvpForm) {
                         : "Something went wrong. Please try again.";
 
                 formMessage.className = "error-message";
+
             }
 
             console.error("RSVP Error:", error);
+
 
         } finally {
 
@@ -845,9 +1073,13 @@ if (rsvpForm) {
 
                 submitButton.textContent =
                     originalButtonText;
+
             }
+
         }
+
     });
+
 }
 
 
@@ -862,13 +1094,18 @@ function updateWhatsAppLink() {
 
     if (!whatsappButton) return;
 
+
     const message =
         currentLanguage === "ta"
+
             ? "வணக்கம்! ஜனார்த்தனன் மற்றும் ஐஸ்வர்யாவின் திருமணத்தைப் பற்றி தொடர்பு கொள்கிறேன்."
+
             : "Hello! I would like to know more about Janardhanan and Ishwarya's wedding.";
+
 
     const encodedMessage =
         encodeURIComponent(message);
+
 
     if (WEDDING_CONTACT_NUMBER.trim() !== "") {
 
@@ -879,12 +1116,16 @@ function updateWhatsAppLink() {
 
         whatsappButton.href =
             `https://wa.me/?text=${encodedMessage}`;
+
     }
+
 
     whatsappButton.target = "_blank";
 
     whatsappButton.rel = "noopener noreferrer";
+
 }
+
 
 updateWhatsAppLink();
 
@@ -909,7 +1150,9 @@ if (shareButton) {
                 "You are warmly invited to celebrate Janardhanan and Ishwarya's wedding!",
 
             url: INVITATION_URL
+
         };
+
 
         try {
 
@@ -926,7 +1169,9 @@ if (shareButton) {
                 alert(
                     "Wedding invitation link copied successfully!"
                 );
+
             }
+
 
         } catch (error) {
 
@@ -948,10 +1193,15 @@ if (shareButton) {
                         "Copy your wedding invitation link:",
                         INVITATION_URL
                     );
+
                 }
+
             }
+
         }
+
     });
+
 }
 
 
@@ -959,10 +1209,14 @@ if (shareButton) {
 // 15. SCROLL REVEAL ANIMATIONS
 // =====================================================
 
+let revealObserver;
+
+
 function revealElements() {
 
     const revealItems =
         document.querySelectorAll(".reveal");
+
 
     if (!("IntersectionObserver" in window)) {
 
@@ -971,32 +1225,46 @@ function revealElements() {
         });
 
         return;
+
     }
 
-    const observer = new IntersectionObserver(
-        (entries, currentObserver) => {
 
-            entries.forEach(entry => {
+    if (!revealObserver) {
 
-                if (entry.isIntersecting) {
+        revealObserver = new IntersectionObserver(
+            (entries, observer) => {
 
-                    entry.target.classList.add("is-visible");
+                entries.forEach(entry => {
 
-                    currentObserver.unobserve(entry.target);
-                }
-            });
+                    if (entry.isIntersecting) {
 
-        },
-        {
-            threshold: 0.12
-        }
-    );
+                        entry.target.classList.add("is-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+    }
+
 
     revealItems.forEach(element => {
 
-        observer.observe(element);
+        if (!element.classList.contains("is-visible")) {
+            revealObserver.observe(element);
+        }
+
     });
+
 }
+
 
 revealElements();
 
@@ -1013,22 +1281,28 @@ function updateScrollProgress() {
 
     if (!scrollProgress) return;
 
+
     const scrollableHeight =
         document.documentElement.scrollHeight -
         window.innerHeight;
+
 
     if (scrollableHeight <= 0) {
 
         scrollProgress.style.width = "0%";
 
         return;
+
     }
+
 
     const progress =
         (window.scrollY / scrollableHeight) * 100;
 
+
     scrollProgress.style.width =
         `${Math.min(progress, 100)}%`;
+
 }
 
 
@@ -1044,6 +1318,7 @@ function updateBackToTop() {
 
     if (!backToTop) return;
 
+
     if (window.scrollY > 400) {
 
         backToTop.classList.add("visible");
@@ -1051,7 +1326,9 @@ function updateBackToTop() {
     } else {
 
         backToTop.classList.remove("visible");
+
     }
+
 }
 
 
@@ -1063,7 +1340,9 @@ if (backToTop) {
             top: 0,
             behavior: "smooth"
         });
+
     });
+
 }
 
 
@@ -1089,6 +1368,10 @@ document.addEventListener("DOMContentLoaded", () => {
     translatePage("en");
 
     updateCountdown();
+
+    generateQRCode();
+
+    updateWhatsAppLink();
 
     updateScrollProgress();
 
