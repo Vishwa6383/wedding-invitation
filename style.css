@@ -32,15 +32,11 @@ body.tamil {
     font-family: 'Noto Sans Tamil', sans-serif;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
     font: inherit;
 }
 
-button,
-a {
+button, a {
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -52,24 +48,21 @@ a {
     display: none !important;
 }
 
-/* =====================================
-   SCROLL PROGRESS
-===================================== */
 
-#scrollProgress {
+/* SCROLL PROGRESS */
+
+.scroll-progress {
     position: fixed;
     top: 0;
     left: 0;
-    width: 0%;
+    width: 0;
     height: 4px;
-    z-index: 10000;
     background: var(--light-gold);
-    transition: width .1s linear;
+    z-index: 2000;
 }
 
-/* =====================================
-   COMMON
-===================================== */
+
+/* COMMON */
 
 .section {
     padding: 90px 22px;
@@ -167,9 +160,8 @@ textarea:focus-visible {
     outline-offset: 4px;
 }
 
-/* =====================================
-   ENVELOPE
-===================================== */
+
+/* ENVELOPE */
 
 .envelope-screen {
     min-height: 100vh;
@@ -178,19 +170,7 @@ textarea:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(
-        ellipse at center,
-        #8c342b,
-        #641e16 48%,
-        #300b09
-    );
-    transition: opacity .7s ease, visibility .7s ease;
-}
-
-.envelope-screen.opened {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+    background: radial-gradient(ellipse at center, #8c342b, #641e16 48%, #300b09);
 }
 
 .envelope {
@@ -203,7 +183,7 @@ textarea:focus-visible {
     border: 7px double var(--gold);
     outline: 1px solid var(--light-gold);
     outline-offset: 8px;
-    box-shadow: 0 25px 70px rgba(0, 0, 0, .35);
+    box-shadow: 0 25px 70px rgba(0,0,0,.35);
     animation: envelopeAppear 1.2s ease both;
 }
 
@@ -216,25 +196,15 @@ textarea:focus-visible {
     top: 12px;
 }
 
-.envelope::before {
-    left: 17px;
-}
-
+.envelope::before { left: 17px; }
 .envelope::after {
     right: 17px;
     transform: scaleX(-1);
 }
 
 @keyframes envelopeAppear {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(.96);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; transform: translateY(25px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .envelope h1 {
@@ -288,9 +258,8 @@ textarea:focus-visible {
     letter-spacing: 1px;
 }
 
-/* =====================================
-   HEADER AND LANGUAGE
-===================================== */
+
+/* HEADER AND LANGUAGE */
 
 .site-header {
     position: sticky;
@@ -302,8 +271,8 @@ textarea:focus-visible {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    background: rgba(255, 248, 231, .97);
-    border-bottom: 1px solid rgba(196, 154, 69, .4);
+    background: rgba(255,248,231,.97);
+    border-bottom: 1px solid rgba(196,154,69,.4);
     backdrop-filter: blur(12px);
 }
 
@@ -348,9 +317,8 @@ textarea:focus-visible {
     white-space: nowrap;
 }
 
-/* =====================================
-   HERO
-===================================== */
+
+/* HERO */
 
 .hero {
     position: relative;
@@ -362,19 +330,13 @@ textarea:focus-visible {
     align-items: center;
     text-align: center;
     color: var(--ivory);
-    background: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800')
-        center 45% / cover no-repeat;
+    background: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800') center 45% / cover no-repeat;
 }
 
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        135deg,
-        rgba(45, 9, 7, .88),
-        rgba(100, 30, 22, .70),
-        rgba(45, 9, 7, .86)
-    );
+    background: linear-gradient(135deg, rgba(45,9,7,.88), rgba(100,30,22,.70), rgba(45,9,7,.86));
 }
 
 .hero-content {
@@ -446,22 +408,14 @@ textarea:focus-visible {
 }
 
 @keyframes scrollDown {
-    to {
-        transform: translateY(13px);
-        opacity: 0;
-    }
+    to { transform: translateY(13px); opacity: 0; }
 }
 
-/* =====================================
-   INVITATION
-===================================== */
+
+/* INVITATION */
 
 .invitation {
-    background: radial-gradient(
-        ellipse at center,
-        #fffaf0,
-        #f0dfbf
-    );
+    background: radial-gradient(ellipse at center, #fffaf0, #f0dfbf);
 }
 
 .invitation-card {
@@ -541,15 +495,11 @@ textarea:focus-visible {
     transform: rotate(180deg);
 }
 
-/* =====================================
-   COUNTDOWN
-===================================== */
+
+/* COUNTDOWN */
 
 .countdown-section {
-    background: linear-gradient(
-        rgba(55, 12, 9, .96),
-        rgba(55, 12, 9, .96)
-    );
+    background: linear-gradient(rgba(55,12,9,.96), rgba(55,12,9,.96));
     color: var(--ivory);
 }
 
@@ -558,9 +508,7 @@ textarea:focus-visible {
     margin: 15px 0 40px;
 }
 
-.light-kicker {
-    color: var(--light-gold);
-}
+.light-kicker { color: var(--light-gold); }
 
 .countdown {
     display: flex;
@@ -572,8 +520,8 @@ textarea:focus-visible {
 .time-box {
     width: 135px;
     padding: 25px 15px;
-    border: 1px solid rgba(226, 196, 126, .65);
-    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(226,196,126,.65);
+    background: rgba(255,255,255,.04);
 }
 
 .time-box span {
@@ -590,9 +538,8 @@ textarea:focus-visible {
     letter-spacing: 2px;
 }
 
-/* =====================================
-   ITINERARY TIMELINE
-===================================== */
+
+/* ITINERARY TIMELINE */
 
 .itinerary {
     background: #f3e5c8;
@@ -643,8 +590,8 @@ textarea:focus-visible {
     flex: 1;
     padding: 20px 22px;
     background: var(--ivory);
-    border: 1px solid rgba(196, 154, 69, .6);
-    box-shadow: 0 8px 25px rgba(62, 16, 13, .06);
+    border: 1px solid rgba(196,154,69,.6);
+    box-shadow: 0 8px 25px rgba(62,16,13,.06);
 }
 
 .timeline-date {
@@ -666,76 +613,44 @@ textarea:focus-visible {
     font-weight: 600;
 }
 
-.timeline-content .calendar-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-width: 215px;
-    min-height: 46px;
-    padding: 12px 20px;
-    margin-top: 18px;
+.calendar-btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 13px;
     border: 1px solid var(--gold);
-    border-radius: 2px;
-    background: linear-gradient(135deg, #641e16, #3e100d);
-    color: var(--ivory);
+    background: transparent;
+    color: var(--maroon);
     font-family: 'Cinzel', 'Noto Sans Tamil', serif;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-align: center;
+    font-size: 9px;
+    letter-spacing: .5px;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 5px 14px rgba(62, 16, 13, .12);
-    transition: .3s ease;
+    transition: .25s;
 }
 
-.timeline-content .calendar-btn::before {
-    content: "▦";
-    color: var(--light-gold);
-    font-size: 17px;
-    line-height: 1;
-    transition: color .3s ease;
+.calendar-btn:hover {
+    background: var(--maroon);
+    color: var(--ivory);
 }
 
-.timeline-content .calendar-btn:hover {
-    background: linear-gradient(135deg, #c49a45, #e2c47e);
-    color: #3e100d;
-    border-color: #a77d2f;
-    transform: translateY(-3px);
-    box-shadow: 0 9px 20px rgba(62, 16, 13, .18);
-}
 
-.timeline-content .calendar-btn:hover::before {
-    color: #3e100d;
-}
+/* EVENTS */
 
-.timeline-content .calendar-btn:active {
-    transform: translateY(-1px);
-    box-shadow: 0 3px 8px rgba(62, 16, 13, .12);
-}
-
-/* =====================================
-   EVENTS
-===================================== */
-
-.events {
-    background: var(--ivory);
-}
+.events { background: var(--ivory); }
 
 .event-container {
     max-width: 1200px;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0,1fr));
     gap: 22px;
 }
 
 .event-card {
     padding: 18px 15px 24px;
     background: #fffdf7;
-    border: 1px solid rgba(196, 154, 69, .55);
-    box-shadow: 0 8px 25px rgba(62, 16, 13, .06);
+    border: 1px solid rgba(196,154,69,.55);
+    box-shadow: 0 8px 25px rgba(62,16,13,.06);
     transition: .35s;
 }
 
@@ -744,9 +659,7 @@ textarea:focus-visible {
     box-shadow: var(--shadow);
 }
 
-.featured-event {
-    border: 2px solid var(--gold);
-}
+.featured-event { border: 2px solid var(--gold); }
 
 .featured-label {
     display: block;
@@ -787,7 +700,7 @@ textarea:focus-visible {
     bottom: 8px;
     padding: 6px 9px;
     color: white;
-    background: rgba(62, 16, 13, .8);
+    background: rgba(62,16,13,.8);
     font-size: 9px;
 }
 
@@ -809,8 +722,7 @@ textarea:focus-visible {
     margin: 8px 0;
 }
 
-.event-date,
-.event-time {
+.event-date, .event-time {
     font-size: 12px;
     margin-top: 5px;
 }
@@ -820,13 +732,10 @@ textarea:focus-visible {
     color: var(--gold);
 }
 
-/* =====================================
-   VENUE
-===================================== */
 
-.venue {
-    background: var(--cream);
-}
+/* VENUE */
+
+.venue { background: var(--cream); }
 
 .venue-card {
     max-width: 720px;
@@ -845,7 +754,7 @@ textarea:focus-visible {
 
 .venue-card h3 {
     font-family: 'Cinzel', serif;
-    font-size: clamp(18px, 4vw, 25px);
+    font-size: clamp(18px,4vw,25px);
     color: var(--maroon);
     margin: 18px 0;
 }
@@ -855,9 +764,8 @@ textarea:focus-visible {
     line-height: 1.8;
 }
 
-/* =====================================
-   QR CODE
-===================================== */
+
+/* QR CODE */
 
 .qr-section {
     background: #fffaf0;
@@ -900,13 +808,10 @@ textarea:focus-visible {
     color: var(--gold);
 }
 
-/* =====================================
-   RSVP
-===================================== */
 
-.rsvp {
-    background: #fffaf0;
-}
+/* RSVP */
+
+.rsvp { background: #fffaf0; }
 
 .rsvp-form {
     max-width: 570px;
@@ -914,7 +819,7 @@ textarea:focus-visible {
     padding: 35px;
     text-align: left;
     background: var(--ivory);
-    border: 1px solid rgba(196, 154, 69, .65);
+    border: 1px solid rgba(196,154,69,.65);
     box-shadow: var(--shadow);
 }
 
@@ -946,14 +851,11 @@ textarea:focus-visible {
     resize: vertical;
 }
 
-.submit-btn {
-    width: 100%;
-}
+.submit-btn { width: 100%; }
 
-.submit-btn:disabled,
-button:disabled {
+.submit-btn:disabled {
     opacity: .65;
-    cursor: not-allowed;
+    cursor: wait;
 }
 
 .form-message {
@@ -964,58 +866,42 @@ button:disabled {
     line-height: 1.6;
 }
 
-.form-message.success,
-.success-message {
-    color: #267443;
-}
+.form-message.success { color: #267443; }
+.form-message.error { color: #b42318; }
 
-.form-message.error,
-.error-message {
-    color: #b42318;
-}
 
-/* =====================================
-   CLOSING
-===================================== */
+/* CLOSING */
 
 .closing-section {
     padding: 90px 20px;
     text-align: center;
     color: var(--ivory);
-    background: radial-gradient(
-        ellipse at center,
-        #7a2b21,
-        #3e100d
-    );
+    background: radial-gradient(ellipse at center, #7a2b21, #3e100d);
 }
 
 .closing-content h2 {
     margin: 18px 0;
     font-family: 'Great Vibes', cursive;
-    font-size: clamp(48px, 9vw, 75px);
+    font-size: clamp(48px,9vw,75px);
     font-weight: 400;
     color: var(--light-gold);
 }
 
-.closing-content h2 span {
-    color: var(--ivory);
-}
+.closing-content h2 span { color: var(--ivory); }
 
 .closing-content p:not(.section-kicker) {
     font-size: 13px;
     line-height: 2;
 }
 
-.contact-btn,
-.share-btn {
+.contact-btn, .share-btn {
     margin: 12px 6px 0;
     background: transparent;
     border-color: var(--light-gold);
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+
+/* FOOTER */
 
 footer {
     padding: 24px 15px;
@@ -1030,35 +916,39 @@ footer p {
     line-height: 2;
 }
 
-/* =====================================
-   LIGHTBOX
-===================================== */
 
-#lightbox {
+/* LIGHTBOX */
+
+.lightbox {
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: 3000;
     display: none;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     gap: 15px;
     padding: 55px 20px 25px;
-    background: rgba(24, 5, 4, .96);
+    background: rgba(24,5,4,.96);
 }
 
-#lightbox.open {
-    display: flex;
-}
+.lightbox.open { display: flex; }
 
-#lightboxImage {
-    max-width: min(100%, 1000px);
+.lightbox img {
+    max-width: min(100%,1000px);
     max-height: 78vh;
     object-fit: contain;
     border: 3px solid var(--gold);
 }
 
-#lightboxClose {
+.lightbox p {
+    color: var(--light-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.lightbox-close {
     position: absolute;
     top: 12px;
     right: 22px;
@@ -1069,11 +959,10 @@ footer p {
     cursor: pointer;
 }
 
-/* =====================================
-   BACK TO TOP
-===================================== */
 
-#backToTop {
+/* BACK TO TOP */
+
+.back-to-top {
     position: fixed;
     right: 22px;
     bottom: 22px;
@@ -1088,26 +977,23 @@ footer p {
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
-    pointer-events: none;
     transform: translateY(10px);
-    transition: .3s ease;
+    transition: .3s;
 }
 
-#backToTop.visible {
+.back-to-top.visible {
     opacity: 1;
     visibility: visible;
-    pointer-events: auto;
     transform: translateY(0);
 }
 
-/* =====================================
-   SCROLL REVEAL
-===================================== */
+
+/* SCROLL REVEAL */
 
 .reveal {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity .7s ease, transform .7s ease;
+    transition: opacity .75s ease, transform .75s ease;
 }
 
 .reveal.is-visible {
@@ -1115,17 +1001,15 @@ footer p {
     transform: translateY(0);
 }
 
-/* =====================================
-   PRINT-ONLY INVITATION CARD
-===================================== */
+
+/* PRINT-ONLY INVITATION CARD */
 
 .print-invitation {
     display: none;
 }
 
-/* =====================================
-   TAMIL FONT ADJUSTMENTS
-===================================== */
+
+/* TAMIL FONT ADJUSTMENTS */
 
 body.tamil .section-heading h2,
 body.tamil .timeline-content h3,
@@ -1139,19 +1023,16 @@ body.tamil .hero-eyebrow {
     letter-spacing: 0;
 }
 
-/* =====================================
-   RESPONSIVE
-===================================== */
+
+/* RESPONSIVE */
 
 @media (max-width: 1000px) {
     .event-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
         max-width: 720px;
     }
 
-    .event-image {
-        height: 230px;
-    }
+    .event-image { height: 230px; }
 }
 
 @media (max-width: 720px) {
@@ -1161,9 +1042,7 @@ body.tamil .hero-eyebrow {
         justify-content: center;
     }
 
-    .nav-brand {
-        font-size: 20px;
-    }
+    .nav-brand { font-size: 20px; }
 
     .main-nav {
         order: 3;
@@ -1171,9 +1050,7 @@ body.tamil .hero-eyebrow {
         gap: 14px;
     }
 
-    .main-nav a {
-        font-size: 9px;
-    }
+    .main-nav a { font-size: 9px; }
 
     .language-toggle {
         padding: 7px 10px;
@@ -1186,37 +1063,25 @@ body.tamil .hero-eyebrow {
     }
 
     .hero-content h1 {
-        font-size: clamp(62px, 15vw, 85px);
+        font-size: clamp(62px,15vw,85px);
     }
 
-    .hero-description {
-        font-size: 12px;
-    }
+    .hero-description { font-size: 12px; }
 
-    .invitation-card {
-        padding: 42px 18px;
-    }
+    .invitation-card { padding: 42px 18px; }
 
-    .invitation-copy {
-        font-size: 14px;
-    }
+    .invitation-copy { font-size: 14px; }
 
-    .countdown {
-        gap: 10px;
-    }
+    .countdown { gap: 10px; }
 
     .time-box {
         width: calc(50% - 10px);
         padding: 18px 8px;
     }
 
-    .time-box span {
-        font-size: 34px;
-    }
+    .time-box span { font-size: 34px; }
 
-    .timeline-item {
-        gap: 12px;
-    }
+    .timeline-item { gap: 12px; }
 
     .timeline-marker {
         flex-basis: 46px;
@@ -1225,91 +1090,48 @@ body.tamil .hero-eyebrow {
         font-size: 11px;
     }
 
-    .timeline::before {
-        left: 22px;
-    }
+    .timeline::before { left: 22px; }
 
-    .timeline-content {
-        padding: 16px 13px;
-    }
+    .timeline-content { padding: 16px 13px; }
 
-    .timeline-content h3 {
-        font-size: 14px;
-    }
+    .timeline-content h3 { font-size: 14px; }
 
-    .timeline-content .calendar-btn {
-        width: 100%;
-        max-width: 280px;
-        min-height: 46px;
-        padding: 12px 10px;
-        font-size: 9px;
-        letter-spacing: .5px;
-    }
+    .event-container { gap: 12px; }
 
-    .event-container {
-        gap: 12px;
-    }
+    .event-card { padding: 10px 8px 16px; }
 
-    .event-card {
-        padding: 10px 8px 16px;
-    }
-
-    .event-image {
-        height: 125px;
-    }
+    .event-image { height: 125px; }
 
     .event-card h3 {
         font-size: 11px;
         min-height: 40px;
     }
 
-    .event-date,
-    .event-time {
-        font-size: 10px;
-    }
+    .event-date, .event-time { font-size: 10px; }
 
     .featured-label {
         margin: -10px -8px 10px;
         font-size: 8px;
     }
 
-    .rsvp-form {
-        padding: 22px 16px;
-    }
+    .rsvp-form { padding: 22px 16px; }
 
     .qr-frame img {
         width: 190px;
         height: 190px;
     }
 
-    .section {
-        padding: 68px 16px;
-    }
+    .section { padding: 68px 16px; }
 }
 
 @media (max-width: 360px) {
-    .main-nav {
-        gap: 9px;
-    }
-
-    .main-nav a {
-        font-size: 8px;
-    }
-
-    .event-image {
-        height: 105px;
-    }
-
-    .timeline-content .calendar-btn {
-        max-width: 100%;
-        font-size: 8px;
-    }
+    .main-nav { gap: 9px; }
+    .main-nav a { font-size: 8px; }
+    .event-image { height: 105px; }
 }
 
-/* =====================================
-   PDF PRINT LAYOUT
-   A5 PORTRAIT
-===================================== */
+
+/* PDF PRINT LAYOUT */
 
 @media print {
     @page {
@@ -1317,8 +1139,7 @@ body.tamil .hero-eyebrow {
         margin: 0;
     }
 
-    html,
-    body {
+    html, body {
         width: 148mm;
         min-height: 210mm;
         margin: 0 !important;
@@ -1422,16 +1243,10 @@ body.tamil .hero-eyebrow {
         letter-spacing: 2px;
         font-size: 8pt !important;
     }
-
-    button,
-    .no-print {
-        display: none !important;
-    }
 }
 
-/* =====================================
-   REDUCED MOTION
-===================================== */
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
     *,
