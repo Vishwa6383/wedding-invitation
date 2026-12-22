@@ -111,7 +111,7 @@ const translations = {
         rsvpError: "We could not submit your RSVP. Please try again.",
         rsvpNetworkError: "Unable to submit. Please check your internet connection.",
         rsvpRequired: "Please complete all required fields.",
-        calendarError: "Unable to download the calendar event. Please try again."
+        calendarError: "Unable to open Google Calendar. Please try again."
     },
 
     ta: {
@@ -201,7 +201,7 @@ const translations = {
         rsvpError: "வருகைப் பதிவைச் சமர்ப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
         rsvpNetworkError: "இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
         rsvpRequired: "தேவையான அனைத்து விவரங்களையும் நிரப்பவும்.",
-        calendarError: "நாட்காட்டி நிகழ்வைப் பதிவிறக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+        calendarError: "Google Calendar-ஐ திறக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
     }
 };
 
@@ -390,90 +390,65 @@ function initializeRevealAnimations() {
 
 
 // =============================================
-// CALENDAR DOWNLOADS
+// GOOGLE CALENDAR - ADD WEDDING EVENTS
 // =============================================
 
 const weddingEvents = {
     pandhakkal: {
         title: "Pandhakkaal Function - Janardhanan & Ishwarya",
-        start: "2027-03-08T06:30:00+05:30"
+        start: "20270308T063000",
+        end: "20270308T073000",
+        description: "Pandhakkaal Function of Janardhanan and Ishwarya."
     },
 
     engagement: {
         title: "Engagement - Janardhanan & Ishwarya",
-        start: "2027-03-10T19:00:00+05:30"
+        start: "20270310T190000",
+        end: "20270310T210000",
+        description: "Engagement ceremony of Janardhanan and Ishwarya."
     },
 
     muhurtham: {
         title: "Wedding Muhurtham - Janardhanan & Ishwarya",
-        start: "2027-03-11T05:00:00+05:30"
+        start: "20270311T050000",
+        end: "20270311T063000",
+        description: "Wedding Muhurtham of Janardhanan and Ishwarya."
     },
 
     reception: {
         title: "Wedding Reception - Janardhanan & Ishwarya",
-        start: "2027-03-11T11:00:00+05:30"
+        start: "20270311T110000",
+        end: "20270311T133000",
+        description: "Wedding Reception of Janardhanan and Ishwarya."
     }
 };
 
-function formatCalendarDate(date) {
-    return date.toISOString()
-        .replace(/[-:]/g, "")
-        .replace(/\.\d{3}/, "");
-}
-
-function escapeCalendarText(value) {
-    return String(value)
-        .replace(/\\/g, "\\\\")
-        .replace(/\n/g, "\\n")
-        .replace(/,/g, "\\,")
-        .replace(/;/g, "\\;");
-}
-
-function downloadCalendarEvent(eventKey) {
-    const event = weddingEvents[eventKey];
-
-    if (!event) return;
-
-    const startDate = new Date(event.start);
-
-    const calendarContent = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Janardhanan and Ishwarya//Wedding Invitation//EN",
-        "CALSCALE:GREGORIAN",
-        "BEGIN:VEVENT",
-        "UID:" + eventKey + "-janardhanan-ishwarya-2027@wedding-invitation",
-        "DTSTAMP:" + formatCalendarDate(new Date()),
-        "DTSTART:" + formatCalendarDate(startDate),
-        "DURATION:PT1H",
-        "SUMMARY:" + escapeCalendarText(event.title),
-        "DESCRIPTION:Wedding celebration of Janardhanan and Ishwarya.",
-        "LOCATION:Sri Sakthi Murugan Mandabam\\, Vennamalai\\, Karur\\, Tamil Nadu",
-        "END:VEVENT",
-        "END:VCALENDAR"
-    ].join("\r\n");
-
-    const blob = new Blob(
-        [calendarContent],
-        { type: "text/calendar;charset=utf-8" }
-    );
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = eventKey + "-wedding-event.ics";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 document.querySelectorAll("[data-calendar]").forEach(function (button) {
+
     button.addEventListener("click", function () {
-        downloadCalendarEvent(button.dataset.calendar);
+
+        const event = weddingEvents[button.dataset.calendar];
+
+        if (!event) return;
+
+        const calendarUrl = new URL(
+            "https://calendar.google.com/calendar/render"
+        );
+
+        calendarUrl.search = new URLSearchParams({
+            action: "TEMPLATE",
+            text: event.title,
+            dates: event.start + "/" + event.end,
+            details: event.description,
+            location: "Sri Sakthi Murugan Mandabam, Vennamalai, Karur, Tamil Nadu, India",
+            ctz: "Asia/Kolkata"
+        }).toString();
+
+        window.open(
+            calendarUrl.toString(),
+            "_blank",
+            "noopener,noreferrer"
+        );
     });
 });
 
