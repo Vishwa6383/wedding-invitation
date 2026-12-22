@@ -142,10 +142,10 @@ function shareInvitation() {
         "https://vishwa6383.github.io/wedding-invitation/";
 
     const message =
-        "❤️ You are cordially invited to the wedding of Janardhana & Ishwaryaa!\n\n" +
+        "❤️ You are cordially invited to the wedding of Janardhanan & Ishwarya!\n\n" +
         "📅 11 March 2027\n" +
         "⏰ 5:00 AM onwards\n" +
-        "📍 Sri Sakthi Murugan Mandabam, Karur\n\n" +
+        "📍 Sri Sakthi Murugan Mandabam, Vennamalai, Karur\n\n" +
         "We look forward to celebrating with you!\n\n" +
         invitationURL;
 
@@ -155,4 +155,3 @@ function shareInvitation() {
     window.open(whatsappURL, "_blank");
 
 }
-
