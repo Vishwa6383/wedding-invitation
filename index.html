@@ -4,290 +4,459 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Invitation | A Celebration of Love</title>
+
+    <title>Janardhanan & Ishwarya | Wedding Invitation</title>
+
+    <meta name="description" content="With the blessings of our families, we invite you to celebrate the wedding of Janardhanan and Ishwarya on 11 March 2027 in Karur, Tamil Nadu.">
+
+    <meta name="theme-color" content="#641e16">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Janardhanan & Ishwarya | Wedding Invitation">
+    <meta property="og:description" content="Join us as we celebrate our wedding on 11 March 2027 in Karur, Tamil Nadu.">
+    <meta property="og:url" content="https://vishwa6383.github.io/wedding-invitation/">
+    <meta property="og:image" content="https://vishwa6383.github.io/wedding-invitation/muhurtham.jpeg.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- OPENING ENVELOPE -->
-<section class="envelope-screen" id="envelopeScreen">
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress" id="scrollProgress"></div>
 
-    <div class="envelope">
-        <div class="ganesha">ௐ</div>
+    <!-- OPENING ENVELOPE -->
+    <section class="envelope-screen" id="envelopeScreen">
+        <div class="envelope">
+            <div class="ornament">❦</div>
 
-        <p class="small-heading"> ஸ்ரீ முருகன் துணை </p>
+            <p class="tamil-blessing">ஸ்ரீ முருகன் துணை</p>
 
-        <h1>Wedding Invitation</h1>
+            <p class="envelope-label">A WEDDING INVITATION</p>
 
-        <div class="gold-line"></div>
+            <div class="gold-line"></div>
 
-        <h2>Janardhanan <span>&</span> Ishwarya</h2>
+            <h1>Janardhanan</h1>
+            <div class="envelope-and">&</div>
+            <h1>Ishwarya</h1>
 
-        <p>Heartily inviting you to celebrate our special day!</p>
+            <div class="gold-line"></div>
 
-        <button onclick="openInvitation()" class="open-btn">
-            OPEN INVITATION ✨
+            <p class="envelope-message">
+                Together with our families, we invite you
+                to share in our happiness and blessings.
+            </p>
+
+            <p class="envelope-date">11 · 03 · 2027</p>
+
+            <button class="open-btn" id="openInvitationButton" type="button">
+                OPEN INVITATION <span>✦</span>
+            </button>
+
+            <p class="envelope-footer">WITH LOVE AND BLESSINGS</p>
+        </div>
+    </section>
+
+
+    <!-- MAIN WEBSITE -->
+    <main id="mainContent" class="hidden">
+
+        <!-- NAVIGATION -->
+        <header class="site-header">
+            <a href="#home" class="nav-brand">J <span>&</span> I</a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#invitation">Invitation</a>
+                <a href="#events">Events</a>
+                <a href="#venue">Venue</a>
+                <a href="#rsvp">RSVP</a>
+            </nav>
+        </header>
+
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content reveal">
+                <p class="tamil-blessing">ஸ்ரீ முருகன் துணை</p>
+
+                <p class="hero-eyebrow">TOGETHER WITH OUR FAMILIES</p>
+
+                <h1>Janardhanan</h1>
+                <div class="hero-and">&</div>
+                <h1>Ishwarya</h1>
+
+                <div class="ornamental-divider">
+                    <span></span> ❖ <span></span>
+                </div>
+
+                <p class="hero-description">
+                    Two hearts, one beautiful journey.
+                    We cordially invite you to celebrate
+                    the beginning of our forever.
+                </p>
+
+                <p class="hero-date">11 MARCH 2027</p>
+                <p class="hero-location">KARUR · TAMIL NADU</p>
+
+                <a href="#invitation" class="gold-btn">
+                    EXPLORE INVITATION
+                </a>
+            </div>
+
+            <a href="#invitation" class="scroll-hint" aria-label="Scroll down">
+                <span></span>
+            </a>
+        </section>
+
+
+        <!-- INVITATION -->
+        <section class="invitation section" id="invitation">
+            <div class="section-heading reveal">
+                <p class="section-kicker">A DAY OF LOVE AND BLESSINGS</p>
+                <h2>Wedding Invitation</h2>
+                <div class="ornamental-divider">
+                    <span></span> ❖ <span></span>
+                </div>
+            </div>
+
+            <div class="invitation-card reveal">
+                <div class="card-ornament">❦</div>
+
+                <p class="tamil-blessing">ஸ்ரீ முருகன் துணை</p>
+
+                <p class="invitation-copy">
+                    With immense joy and the blessings of our elders,
+                    we cordially invite you to grace the auspicious
+                    occasion of the wedding of
+                </p>
+
+                <h3 class="script-name">Janardhanan</h3>
+
+                <p class="family-detail">
+                    Son of Mr. Annadurai & Late Mrs. Abirami
+                </p>
+
+                <div class="invitation-and">&</div>
+
+                <h3 class="script-name">Ishwarya</h3>
+
+                <p class="family-detail">
+                    Daughter of Late Mr. K. Murugesan & Mrs. M. Vasanthi
+                </p>
+
+                <div class="ornamental-divider">
+                    <span></span> ❖ <span></span>
+                </div>
+
+                <p class="invitation-day">THURSDAY</p>
+                <h3 class="invitation-date">11 MARCH 2027</h3>
+                <p class="invitation-time">5:00 AM ONWARDS</p>
+
+                <p class="invitation-closing">
+                    Your gracious presence and blessings
+                    will make our special day memorable.
+                </p>
+
+                <div class="card-ornament bottom-ornament">❦</div>
+            </div>
+        </section>
+
+
+        <!-- COUNTDOWN -->
+        <section class="countdown-section section">
+            <div class="reveal">
+                <p class="section-kicker light-kicker">THE BIG DAY IS APPROACHING</p>
+                <h2>Counting Down to Forever</h2>
+
+                <div class="countdown" id="countdown">
+                    <div class="time-box">
+                        <span id="days">00</span>
+                        <p>DAYS</p>
+                    </div>
+
+                    <div class="time-box">
+                        <span id="hours">00</span>
+                        <p>HOURS</p>
+                    </div>
+
+                    <div class="time-box">
+                        <span id="minutes">00</span>
+                        <p>MINUTES</p>
+                    </div>
+
+                    <div class="time-box">
+                        <span id="seconds">00</span>
+                        <p>SECONDS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- WEDDING EVENTS -->
+        <section class="events section" id="events">
+            <div class="section-heading reveal">
+                <p class="section-kicker">CELEBRATING TOGETHER</p>
+                <h2>Wedding Celebrations</h2>
+                <div class="ornamental-divider">
+                    <span></span> ❖ <span></span>
+                </div>
+                <p class="section-description">
+                    Four special moments. One beautiful celebration.
+                </p>
+            </div>
+
+            <div class="event-container">
+
+                <article class="event-card reveal">
+                    <button class="event-photo-button" type="button"
+                        data-lightbox="pandhakkal.jpeg.jpg"
+                        data-alt="Pandhakkaal Function">
+                        <img src="./pandhakkal.jpeg.jpg"
+                            alt="Pandhakkaal Function"
+                            class="event-image"
+                            loading="lazy">
+                        <span class="photo-hint">VIEW PHOTO ⤢</span>
+                    </button>
+
+                    <p class="event-number">01</p>
+                    <h3>Pandhakkaal Function</h3>
+                    <p class="event-date">8 March 2027</p>
+                    <p class="event-time">06:30 AM</p>
+
+                    <button class="calendar-btn" type="button"
+                        data-calendar="pandhakkal">
+                        + ADD TO CALENDAR
+                    </button>
+                </article>
+
+
+                <article class="event-card reveal">
+                    <button class="event-photo-button" type="button"
+                        data-lightbox="engagement.jpeg.jpg"
+                        data-alt="Engagement Ceremony">
+                        <img src="./engagement.jpeg.jpg"
+                            alt="Engagement Ceremony"
+                            class="event-image"
+                            loading="lazy">
+                        <span class="photo-hint">VIEW PHOTO ⤢</span>
+                    </button>
+
+                    <p class="event-number">02</p>
+                    <h3>Engagement</h3>
+                    <p class="event-date">10 March 2027</p>
+                    <p class="event-time">07:00 PM</p>
+
+                    <button class="calendar-btn" type="button"
+                        data-calendar="engagement">
+                        + ADD TO CALENDAR
+                    </button>
+                </article>
+
+
+                <article class="event-card featured-event reveal">
+                    <span class="featured-label">THE WEDDING DAY</span>
+
+                    <button class="event-photo-button" type="button"
+                        data-lightbox="muhurtham.jpeg.jpg"
+                        data-alt="Wedding Muhurtham">
+                        <img src="./muhurtham.jpeg.jpg"
+                            alt="Wedding Muhurtham"
+                            class="event-image"
+                            loading="lazy">
+                        <span class="photo-hint">VIEW PHOTO ⤢</span>
+                    </button>
+
+                    <p class="event-number">03</p>
+                    <h3>Muhurtham</h3>
+                    <p class="event-date">11 March 2027</p>
+                    <p class="event-time">05:00 AM</p>
+
+                    <button class="calendar-btn" type="button"
+                        data-calendar="muhurtham">
+                        + ADD TO CALENDAR
+                    </button>
+                </article>
+
+
+                <article class="event-card reveal">
+                    <button class="event-photo-button" type="button"
+                        data-lightbox="reception.jpeg.jpg"
+                        data-alt="Wedding Reception">
+                        <img src="./reception.jpeg.jpg"
+                            alt="Wedding Reception"
+                            class="event-image"
+                            loading="lazy">
+                        <span class="photo-hint">VIEW PHOTO ⤢</span>
+                    </button>
+
+                    <p class="event-number">04</p>
+                    <h3>Reception</h3>
+                    <p class="event-date">11 March 2027</p>
+                    <p class="event-time">11:00 AM</p>
+
+                    <button class="calendar-btn" type="button"
+                        data-calendar="reception">
+                        + ADD TO CALENDAR
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- VENUE -->
+        <section class="venue section" id="venue">
+            <div class="section-heading reveal">
+                <p class="section-kicker">WE LOOK FORWARD TO WELCOMING YOU</p>
+                <h2>Wedding Venue</h2>
+                <div class="ornamental-divider">
+                    <span></span> ❖ <span></span>
+                </div>
+            </div>
+
+            <div class="venue-card reveal">
+                <div class="venue-symbol">⌖</div>
+
+                <p class="section-kicker">THE CELEBRATION WILL BE HELD AT</p>
+
+                <h3>SRI SAKTHI MURUGAN MANDABAM</h3>
+
+                <p>Vennamalai, Karur, Tamil Nadu, India</p>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=SRI%20SAKTHI%20MURUGAN%20MANDABAM%2C%20X3VG%2B9C%2C%20Karur%2C%20Vennamalai%2C%20Tamil%20Nadu%20639006%2C%20India"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="gold-btn">
+                    GET DIRECTIONS
+                </a>
+            </div>
+        </section>
+
+
+        <!-- RSVP -->
+        <section class="rsvp section" id="rsvp">
+            <div class="section-heading reveal">
+                <p class="section-kicker">YOUR PRESENCE IS OUR PRESENT</p>
+                <h2>Will You Join Us?</h2>
+                <div class="ornamental-divider">
+                    <span></span> ❖ <span></span>
+                </div>
+                <p class="section-description">
+                    Please let us know if you can celebrate with us.
+                </p>
+            </div>
+
+            <form id="rsvpForm" class="rsvp-form reveal">
+
+                <label for="guestName">Your Full Name</label>
+                <input
+                    type="text"
+                    id="guestName"
+                    name="guestName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required>
+
+                <label for="guestPhone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="guestPhone"
+                    name="guestPhone"
+                    placeholder="Enter your phone number"
+                    autocomplete="tel"
+                    required>
+
+                <label for="attendance">Will you attend?</label>
+                <select id="attendance" name="attendance" required>
+                    <option value="">Please select</option>
+                    <option value="Yes">Joyfully Accept</option>
+                    <option value="No">Regretfully Decline</option>
+                </select>
+
+                <label for="guestCount">Number of Guests</label>
+                <select id="guestCount" name="guestCount" required>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option>
+                </select>
+
+                <label for="message">Your Wishes for the Couple</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your wishes here..."></textarea>
+
+                <button type="submit" class="gold-btn submit-btn">
+                    SUBMIT RSVP
+                </button>
+
+                <p id="formMessage" class="form-message"
+                    role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+
+        <!-- FINAL MESSAGE -->
+        <section class="closing-section">
+            <div class="closing-content reveal">
+                <div class="ornament">❦</div>
+                <p class="section-kicker light-kicker">WITH LOVE AND BLESSINGS</p>
+
+                <h2>Janardhanan <span>&</span> Ishwarya</h2>
+
+                <p>Two hearts. One beautiful journey.</p>
+                <p>Thank you for being part of our special day.</p>
+
+                <button class="gold-btn share-btn" id="shareButton" type="button">
+                    SHARE INVITATION
+                </button>
+            </div>
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>MADE WITH LOVE FOR JANARDHANAN & ISHWARYA</p>
+            <p>11 MARCH 2027 · KARUR</p>
+        </footer>
+
+    </main>
+
+
+    <!-- PHOTO LIGHTBOX -->
+    <div class="lightbox" id="lightbox"
+        role="dialog" aria-modal="true"
+        aria-label="Wedding photograph" aria-hidden="true">
+
+        <button class="lightbox-close" id="lightboxClose"
+            type="button" aria-label="Close photo">
+            &times;
         </button>
+
+        <img id="lightboxImage" src="" alt="">
+        <p>JANARDHANAN & ISHWARYA</p>
     </div>
 
-</section>
 
-
-<!-- MAIN INVITATION -->
-<main id="mainContent" class="hidden">
-
-    <!-- HERO -->
-    <section class="hero">
-
-        <div class="hero-content">
-
-            <p class="blessing"> ஸ்ரீ முருகன் துணை </p>
-
-            <p class="intro">Together with our families</p>
-
-            <h1>Janardhanan</h1>
-
-            <div class="and">&</div>
-
-            <h1>Ishwarya</h1>
-
-            <div class="gold-line"></div>
-
-            <p class="invite-text">
-                We cordially invite you to celebrate the beginning of our forever.
-            </p>
-
-            <h3>11 March 2027</h3>
-
-            <p>Karur, Tamil Nadu</p>
-
-            <a href="#invitation" class="gold-btn">
-                VIEW INVITATION
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- INVITATION -->
-    <section class="invitation section" id="invitation">
-
-        <div class="card">
-
-            <p class="ganesha">ௐ</p>
-
-            <p class="blessing">WITH THE BLESSINGS OF THE ALMIGHTY</p>
-
-            <h2>Wedding Invitation</h2>
-
-            <div class="gold-line"></div>
-
-            <p>
-                With immense joy and the blessings of our elders,
-                we cordially invite you to grace the auspicious
-                occasion of the wedding of
-            </p>
-
-            <h1>Janardhanan</h1>
-
-            <p>Son of Mr. Annadurai & Late Mrs. Abirami</p>
-
-            <div class="and">&</div>
-
-            <h1>Ishwarya</h1>
-
-            <p>Daughter of Late Mr. K. Murugesan & Mrs. M.Vasanthi</p>
-
-            <div class="gold-line"></div>
-
-            <h3>Thursday, 11 March 2027</h3>
-
-            <h3>5:00 AM onwards</h3>
-
-            <p>
-                Your gracious presence and blessings
-                will make our special day memorable.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- COUNTDOWN -->
-    <section class="countdown-section section">
-
-        <h2>Counting Down to Forever</h2>
-
-        <div class="countdown">
-
-            <div class="time-box">
-                <span id="days">00</span>
-                <p>Days</p>
-            </div>
-
-            <div class="time-box">
-                <span id="hours">00</span>
-                <p>Hours</p>
-            </div>
-
-            <div class="time-box">
-                <span id="minutes">00</span>
-                <p>Minutes</p>
-            </div>
-
-            <div class="time-box">
-                <span id="seconds">00</span>
-                <p>Seconds</p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-  
-<!-- EVENTS -->
-<section class="events section">
-    <h2>Wedding Celebrations</h2>
-
-    <div class="event-container">
-
-        <div class="event-card">
-            <img src="./pandhakkal.jpeg.jpg" alt="Pandhakkaal Function" class="event-image">
-            <h3>Pandhakkaal Function</h3>
-            <p>8th March 2027</p>
-            <p>06:30 AM</p>
-        </div>
-
-        <div class="event-card">
-            <img src="./engagement.jpeg.jpg" alt="Engagement Ceremony" class="event-image">
-            <h3>Engagement</h3>
-            <p>10th March 2027</p>
-            <p>07:00 PM</p>
-        </div>
-
-        <div class="event-card">
-            <img src="./muhurtham.jpeg.jpg" alt="Wedding Muhurtham" class="event-image">
-            <h3>Muhurtham</h3>
-            <p>11th March 2027</p>
-            <p>05:00 AM</p>
-        </div>
-
-        <div class="event-card">
-            <img src="./reception.jpeg.jpg" alt="Wedding Reception" class="event-image">
-            <h3>Reception</h3>
-            <p>11th March 2027</p>
-            <p>11:00 AM</p>
-        </div>
-
-    </div>
-</section>
-
-
-
-    <!-- VENUE -->
-    <section class="venue section">
-
-        <h2>Wedding Venue</h2>
-
-        <div class="card">
-
-            <h3>SRI SAKTHI MURUGAN MANDABAM</h3>
-
-            <p>Vennamalai, Karur, Tamil Nadu, India</p>
-
-            <a href="https://www.google.com/maps/search/?api=1&query=SRI SAKTHI MURUGAN MANDABAM, X3VG+9C, Karur, Vennamalai, Tamil Nadu 639006,+India"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="gold-btn">
-                GET DIRECTIONS
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- RSVP -->
-      <section class="rsvp section">
-
-        <h2>Will You Join Us?</h2>
-
-        <p>We would be delighted by your presence.</p>
-
-    <form id="rsvpForm">
-
-    <input
-        type="text"
-        id="guestName"
-        name="guestName"
-        placeholder="Your Full Name"
-        required
-    >
-
-    <input
-        type="tel"
-        id="guestPhone"
-        name="guestPhone"
-        placeholder="Phone Number"
-        required
-    >
-
-    <select id="attendance" name="attendance" required>
-        <option value="">Will you attend?</option>
-        <option value="Yes">Joyfully Accept</option>
-        <option value="No">Regretfully Decline</option>
-    </select>
-
-    <select id="guestCount" name="guestCount">
-        <option value="1">1 Guest</option>
-        <option value="2">2 Guests</option>
-        <option value="3">3 Guests</option>
-        <option value="4">4 Guests</option>
-        <option value="5">5 Guests</option>
-
-    </select>
-
-    <textarea
-        id="message"
-        name="message"
-        placeholder="Your wishes for the couple">
-    </textarea>
-
-    <button type="submit" class="gold-btn">
-        SUBMIT RSVP
+    <!-- BACK TO TOP -->
+    <button id="backToTop" class="back-to-top"
+        type="button" aria-label="Back to top">
+        ↑
     </button>
 
-</form>
 
-<p id="formMessage"></p>
-
-</section>
-
-<!-- FOOTER -->
-    <footer>
-
-        <h2>Janardhanan & Ishwarya</h2>
-
-        <p>Two hearts. One beautiful journey.</p>
-
-        <p>Thank you for being part of our special day.</p>
-
-        <button class="gold-btn" onclick="shareInvitation()">
-            SHARE INVITATION
-        </button>
-
-    </footer>
-</main>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
