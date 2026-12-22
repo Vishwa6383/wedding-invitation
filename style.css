@@ -634,6 +634,106 @@ textarea:focus-visible {
 }
 
 
+/* PREMIUM WEDDING ITINERARY CALENDAR BUTTONS */
+
+.timeline-content .calendar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 215px;
+    min-height: 46px;
+    padding: 12px 20px;
+    margin-top: 18px;
+
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+
+    background: linear-gradient(
+        135deg,
+        #641e16,
+        #3e100d
+    );
+
+    color: var(--ivory);
+
+    font-family: 'Cinzel', 'Noto Sans Tamil', serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+
+    box-shadow: 0 5px 14px rgba(62, 16, 13, .12);
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+/* Calendar icon */
+.timeline-content .calendar-btn::before {
+    content: "▦";
+    color: var(--light-gold);
+    font-size: 17px;
+    line-height: 1;
+    transition: color .3s ease;
+}
+
+/* Hover effect */
+.timeline-content .calendar-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #c49a45,
+        #e2c47e
+    );
+
+    color: #3e100d;
+    border-color: #a77d2f;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 9px 20px rgba(62, 16, 13, .18);
+}
+
+.timeline-content .calendar-btn:hover::before {
+    color: #3e100d;
+}
+
+/* Press effect */
+.timeline-content .calendar-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(62, 16, 13, .12);
+}
+
+/* Mobile calendar buttons */
+@media (max-width: 720px) {
+    .timeline-content .calendar-btn {
+        width: 100%;
+        max-width: 280px;
+        min-height: 46px;
+        padding: 12px 10px;
+        font-size: 9px;
+        letter-spacing: .5px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    .timeline-content .calendar-btn {
+        max-width: 100%;
+        font-size: 8px;
+    }
+}
+
+
+
 /* EVENTS */
 
 .events { background: var(--ivory); }
