@@ -547,91 +547,79 @@ document.addEventListener("keydown", event => {
 });
 
 
-// =====================================================
-// 10. QR CODE GENERATION
-// =====================================================
+// =====================================
+// QR CODE GENERATION
+// =====================================
 
-const qrContainer =
-    document.getElementById("invitationQR");
+const INVITATION_URL =
+    "https://vishwa6383.github.io/wedding-invitation/";
 
-const qrDownloadButton =
-    document.getElementById("downloadQR");
+const QR_API =
+    "https://api.qrserver.com/v1/create-qr-code/";
 
-
-const QR_IMAGE_URL =
-    "https://api.qrserver.com/v1/create-qr-code/?" +
-    "size=300x300&data=" +
+const qrImageURL =
+    QR_API +
+    "?size=300x300&data=" +
     encodeURIComponent(INVITATION_URL);
 
+// Generate QR code
+function generateQRCode() {
 
-if (qrContainer) {
+    const qrImage = document.getElementById("invitationQR");
+    const printQR = document.getElementById("printQR");
 
-    const qrImage =
-        document.createElement("img");
+    if (qrImage) {
+        qrImage.src = qrImageURL;
+    }
 
-    qrImage.src = QR_IMAGE_URL;
-
-    qrImage.alt =
-        "Janardhanan and Ishwarya Wedding Invitation QR Code";
-
-    qrImage.loading = "lazy";
-
-    qrImage.onerror = () => {
-
-        qrImage.alt =
-            "QR code could not be loaded. Please check your internet connection.";
-    };
-
-    qrContainer.replaceChildren(qrImage);
+    if (printQR) {
+        printQR.src = qrImageURL;
+    }
 }
 
+// Download QR code
+const downloadQRButton =
+    document.getElementById("downloadQR");
 
-if (qrDownloadButton) {
+if (downloadQRButton) {
 
-    qrDownloadButton.addEventListener("click", async () => {
+    downloadQRButton.addEventListener("click", async function () {
 
         try {
 
-            const response =
-                await fetch(QR_IMAGE_URL);
+            const response = await fetch(qrImageURL);
 
             if (!response.ok) {
-                throw new Error("QR image download failed.");
+                throw new Error("QR download failed");
             }
 
-            const blob =
-                await response.blob();
+            const blob = await response.blob();
 
-            const url =
-                URL.createObjectURL(blob);
+            const downloadURL = URL.createObjectURL(blob);
 
-            const link =
-                document.createElement("a");
+            const link = document.createElement("a");
 
-            link.href = url;
-
-            link.download =
-                "Janardhanan-Ishwarya-Wedding-QR.png";
+            link.href = downloadURL;
+            link.download = "Janardhanan-Ishwarya-Wedding-QR.png";
 
             document.body.appendChild(link);
-
             link.click();
-
             link.remove();
 
-            URL.revokeObjectURL(url);
+            URL.revokeObjectURL(downloadURL);
 
         } catch (error) {
 
-            window.open(
-                QR_IMAGE_URL,
-                "_blank",
-                "noopener,noreferrer"
-            );
+            window.open(qrImageURL, "_blank");
+
         }
+
     });
+
 }
 
+// Generate QR when page loads
+generateQRCode();
 
 // =====================================================
 // 11. PRINT / DOWNLOAD INVITATION AS PDF
