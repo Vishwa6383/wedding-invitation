@@ -4,7 +4,7 @@
 // =============================================
 
 document.getElementById("downloadInvitation")
-    .addEventListener("click", async function () {
+    .addEventListener("click", function () {
 
         const button = this;
         const invitation = document.getElementById("invitation");
@@ -14,29 +14,30 @@ document.getElementById("downloadInvitation")
             return;
         }
 
+        // Open window immediately to avoid popup blocking
+        const printWindow = window.open("", "_blank");
+
+        if (!printWindow) {
+            alert("Please allow pop-ups for this website and try again.");
+            return;
+        }
+
         button.disabled = true;
 
-        let printWindow = null;
-
         try {
-            // Open a separate window
-            printWindow = window.open("", "_blank");
 
-            if (!printWindow) {
-                throw new Error("Popup blocked");
-            }
-
-            // Copy the website stylesheets
+            // Copy website stylesheets
             const stylesheets = Array.from(
                 document.querySelectorAll('link[rel="stylesheet"]')
             ).map(function (link) {
                 return `<link rel="stylesheet" href="${link.href}">`;
             }).join("");
 
-            // Clone only the invitation section
+            // Clone only the wedding invitation
             const invitationClone = invitation.cloneNode(true);
 
-            // Remove interactive elements from the printed invitation
+            invitationClone.id = "printInvitation";
+
             invitationClone.querySelectorAll(
                 "button, .no-print"
             ).forEach(function (element) {
@@ -66,15 +67,13 @@ document.getElementById("downloadInvitation")
                             margin: 0 !important;
                             padding: 0 !important;
                             width: 210mm !important;
-                            min-height: 0 !important;
+                            height: 297mm !important;
                             background: #ffffff !important;
                         }
 
                         body {
-                            display: flex !important;
-                            justify-content: center !important;
-                            align-items: flex-start !important;
-                            overflow: visible !important;
+                            display: block !important;
+                            overflow: hidden !important;
                         }
 
                         #printPage {
@@ -83,20 +82,17 @@ document.getElementById("downloadInvitation")
                             padding: 10mm;
                             box-sizing: border-box;
                             overflow: hidden;
-                            display: flex;
-                            justify-content: center;
-                            align-items: flex-start;
                         }
 
                         #printInvitation {
+                            display: block !important;
                             width: 190mm !important;
                             max-width: none !important;
-                            margin: 0 !important;
+                            margin: 0 auto !important;
                             position: relative !important;
-                            visibility: visible !important;
                             opacity: 1 !important;
+                            visibility: visible !important;
                             transform-origin: top center;
-                            flex-shrink: 0;
                         }
 
                         #printInvitation,
@@ -111,17 +107,18 @@ document.getElementById("downloadInvitation")
                             transform: none !important;
                         }
 
+                        #printInvitation button,
+                        #printInvitation .no-print {
+                            display: none !important;
+                        }
+
                         @media print {
                             html, body {
                                 width: 210mm !important;
                                 height: 297mm !important;
-                                margin: 0 !important;
-                                padding: 0 !important;
                             }
 
                             #printPage {
-                                width: 210mm;
-                                height: 297mm;
                                 page-break-after: avoid !important;
                                 break-after: avoid !important;
                             }
@@ -131,9 +128,7 @@ document.getElementById("downloadInvitation")
 
                 <body>
                     <div id="printPage">
-                        <div id="printInvitation">
-                            ${invitationClone.outerHTML}
-                        </div>
+                        ${invitationClone.outerHTML}
                     </div>
                 </body>
                 </html>
@@ -141,68 +136,81 @@ document.getElementById("downloadInvitation")
 
             printWindow.document.close();
 
-            // Wait for stylesheets, images and fonts
-            await new Promise(function (resolve) {
-                printWindow.addEventListener("load", resolve, {
-                    once: true
-                });
-
-                setTimeout(resolve, 3000);
+            // Wait for the print document to load
+            const waitForLoad = new Promise(function (resolve) {
+                if (printWindow.document.readyState === "complete") {
+                    resolve();
+                } else {
+                    printWindow.addEventListener("load", resolve, {
+                        once: true
+                    });
+                }
             });
 
-            if (printWindow.document.fonts) {
-                await printWindow.document.fonts.ready;
-            }
+            Promise.race([
+                waitForLoad,
+                new Promise(resolve => setTimeout(resolve, 5000))
+            ]).then(async function () {
 
-            const images = Array.from(
-                printWindow.document.images
-            );
+                if (printWindow.closed) return;
 
-            await Promise.all(
-                images.map(function (image) {
-                    if (image.complete) {
-                        return Promise.resolve();
+                try {
+                    if (printWindow.document.fonts) {
+                        await printWindow.document.fonts.ready;
                     }
 
-                    return new Promise(function (resolve) {
-                        image.onload = resolve;
-                        image.onerror = resolve;
-                    });
-                })
-            );
+                    const images = Array.from(
+                        printWindow.document.images
+                    );
 
-            // Fit the invitation inside one A4 page
-            const printElement = printWindow.document.getElementById(
-                "printInvitation"
-            );
+                    await Promise.all(
+                        images.map(function (image) {
+                            if (image.complete) {
+                                return Promise.resolve();
+                            }
 
-            const availableHeight = 277 * 96 / 25.4;
-            const contentHeight = printElement.scrollHeight;
+                            return new Promise(function (resolve) {
+                                image.onload = resolve;
+                                image.onerror = resolve;
+                            });
+                        })
+                    );
 
-            const scale = Math.min(
-                1,
-                availableHeight / contentHeight
-            );
+                    const printElement =
+                        printWindow.document.getElementById("printInvitation");
 
-            printElement.style.transform = `scale(${scale})`;
+                    // Fit invitation within one A4 page
+                    const availableHeight = 277 * 96 / 25.4;
+                    const contentHeight = printElement.scrollHeight;
 
-            printWindow.focus();
+                    const scale = Math.min(
+                        1,
+                        availableHeight / contentHeight
+                    );
 
-            printWindow.print();
+                    printElement.style.transform =
+                        `scale(${scale})`;
+
+                    printWindow.focus();
+                    printWindow.print();
+
+                } catch (error) {
+                    console.error("PDF preparation error:", error);
+
+                    alert("Unable to prepare the invitation PDF. Please try again.");
+
+                } finally {
+                    button.disabled = false;
+                }
+            });
 
         } catch (error) {
 
-            if (printWindow && !printWindow.closed) {
-                printWindow.close();
-            }
+            console.error("PDF error:", error);
 
-            alert(
-                currentLanguage === "ta"
-                    ? "அழைப்பிதழைத் தயாரிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
-                    : "The invitation PDF could not be prepared. Please allow pop-ups and try again."
-            );
-
-        } finally {
+            printWindow.close();
             button.disabled = false;
+
+            alert("The invitation PDF could not be prepared. Please try again.");
         }
     });
