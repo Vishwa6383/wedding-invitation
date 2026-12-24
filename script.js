@@ -36,6 +36,8 @@ const translations = {
         navEvents: "Events",
         navVenue: "Venue",
         navRSVP: "RSVP",
+        navContact: "Contact Us",
+        navQR: "QR Code",
 
         heroEyebrow: "TOGETHER WITH OUR FAMILIES",
         heroDescription: "Two hearts, one beautiful journey. We cordially invite you to celebrate the beginning of our forever.",
@@ -126,6 +128,8 @@ const translations = {
         navEvents: "நிகழ்வுகள்",
         navVenue: "திருமண இடம்",
         navRSVP: "வருகை பதிவு",
+        navContact: "தொடர்புகொள்ள",
+        navQR: "QR குறியீடு",
 
         heroEyebrow: "எங்கள் குடும்பத்தினருடன் இணைந்து",
         heroDescription: "இரு இதயங்கள், ஓர் அழகான பயணம். எங்கள் வாழ்வின் இனிய தொடக்கத்தில் பங்கேற்க உங்களை அன்புடன் அழைக்கிறோம்.",
@@ -408,19 +412,21 @@ const weddingEvents = {
         description: "Engagement ceremony of Janardhanan and Ishwarya."
     },
 
+    reception: {
+        title: "Wedding Reception - Janardhanan & Ishwarya",
+        start: "20270310T203000",
+        end: "20270310T233000",
+        description: "Wedding Reception of Janardhanan and Ishwarya."
+    },
+
     muhurtham: {
         title: "Wedding Muhurtham - Janardhanan & Ishwarya",
         start: "20270311T050000",
         end: "20270311T063000",
         description: "Wedding Muhurtham of Janardhanan and Ishwarya."
-    },
-
-    reception: {
-        title: "Wedding Reception - Janardhanan & Ishwarya",
-        start: "20270311T110000",
-        end: "20270311T133000",
-        description: "Wedding Reception of Janardhanan and Ishwarya."
     }
+
+    
 };
 
 document.querySelectorAll("[data-calendar]").forEach(function (button) {
@@ -589,6 +595,7 @@ document.getElementById("downloadInvitation")
 
 
 // =============================================
+
 // RSVP - FORMSPREE
 // =============================================
 
@@ -608,14 +615,14 @@ rsvpForm.addEventListener("submit", async function (event) {
         guestName: document.getElementById("guestName").value.trim(),
         guestPhone: document.getElementById("guestPhone").value.trim(),
         attendance: document.getElementById("attendance").value,
-        guestCount: document.getElementById("guestCount").value,
         message: document.getElementById("message").value.trim()
     };
 
-    if (!guestData.guestName ||
+    if (
+        !guestData.guestName ||
         !guestData.guestPhone ||
-        !guestData.attendance) {
-
+        !guestData.attendance
+    ) {
         formMessage.textContent =
             translations[currentLanguage].rsvpRequired;
 
@@ -625,7 +632,9 @@ rsvpForm.addEventListener("submit", async function (event) {
 
     submitButton.disabled = true;
     submitButton.textContent =
-        currentLanguage === "ta" ? "சமர்ப்பிக்கப்படுகிறது..." : "SUBMITTING...";
+        currentLanguage === "ta"
+            ? "சமர்ப்பிக்கப்படுகிறது..."
+            : "SUBMITTING...";
 
     formMessage.textContent = "";
     formMessage.className = "form-message";
@@ -666,6 +675,7 @@ rsvpForm.addEventListener("submit", async function (event) {
             translations[currentLanguage].submitRSVP;
     }
 });
+
 
 
 // =============================================
