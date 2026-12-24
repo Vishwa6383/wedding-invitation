@@ -72,7 +72,9 @@
                 <a href="#itinerary" data-i18n="navItinerary">Itinerary</a>
                 <a href="#events" data-i18n="navEvents">Events</a>
                 <a href="#venue" data-i18n="navVenue">Venue</a>
+                <a href="#qr" data-i18n="navQR">QR Code</a>
                 <a href="#rsvp" data-i18n="navRSVP">RSVP</a>
+                <a href="#contact" data-i18n="navContact">Contact Us</a>
             </nav>
 
             <button class="language-toggle" id="languageToggle" type="button"
@@ -233,7 +235,7 @@
                         </button>
                     </div>
                 </article>
-
+              
                 <article class="timeline-item reveal">
                     <div class="timeline-marker">02</div>
                     <div class="timeline-content">
@@ -250,6 +252,19 @@
                 <article class="timeline-item reveal">
                     <div class="timeline-marker">03</div>
                     <div class="timeline-content">
+                        <p class="timeline-date">10 MARCH 2027</p>
+                        <h3 data-i18n="eventReception">Reception</h3>
+                        <p class="timeline-time">8:30 PM</p>
+                        <button class="calendar-btn" type="button"
+                            data-calendar="reception" data-i18n="addCalendar">
+                            + ADD TO CALENDAR
+                        </button>
+                    </div>
+                </article>
+
+                <article class="timeline-item reveal">
+                    <div class="timeline-marker">04</div>
+                    <div class="timeline-content">
                         <p class="timeline-date">11 MARCH 2027</p>
                         <h3 data-i18n="eventMuhurtham">Muhurtham</h3>
                         <p class="timeline-time">05:00 AM</p>
@@ -260,18 +275,7 @@
                     </div>
                 </article>
 
-                <article class="timeline-item reveal">
-                    <div class="timeline-marker">04</div>
-                    <div class="timeline-content">
-                        <p class="timeline-date">11 MARCH 2027</p>
-                        <h3 data-i18n="eventReception">Reception</h3>
-                        <p class="timeline-time">11:00 AM</p>
-                        <button class="calendar-btn" type="button"
-                            data-calendar="reception" data-i18n="addCalendar">
-                            + ADD TO CALENDAR
-                        </button>
-                    </div>
-                </article>
+                
 
             </div>
         </section>
@@ -324,6 +328,21 @@
                     <p class="event-time">07:00 PM</p>
                 </article>
 
+                <article class="event-card reveal">
+                    <button class="event-photo-button" type="button"
+                        data-lightbox="reception.jpeg.jpg"
+                        data-alt="Wedding Reception">
+                        <img src="./reception.jpeg.jpg"
+                            alt="Wedding Reception"
+                            class="event-image" loading="lazy">
+                        <span class="photo-hint" data-i18n="viewPhoto">VIEW PHOTO ⤢</span>
+                    </button>
+                    <p class="event-number">03</p>
+                    <h3 data-i18n="eventReception">Reception</h3>
+                    <p class="event-date">10 March 2027</p>
+                    <p class="event-time">08:30 PM</p>
+                </article>
+
                 <article class="event-card featured-event reveal">
                     <span class="featured-label" data-i18n="weddingDay">THE WEDDING DAY</span>
                     <button class="event-photo-button" type="button"
@@ -334,27 +353,13 @@
                             class="event-image" loading="lazy">
                         <span class="photo-hint" data-i18n="viewPhoto">VIEW PHOTO ⤢</span>
                     </button>
-                    <p class="event-number">03</p>
+                    <p class="event-number">04</p>
                     <h3 data-i18n="eventMuhurtham">Muhurtham</h3>
                     <p class="event-date">11 March 2027</p>
                     <p class="event-time">05:00 AM</p>
                 </article>
 
-                <article class="event-card reveal">
-                    <button class="event-photo-button" type="button"
-                        data-lightbox="reception.jpeg.jpg"
-                        data-alt="Wedding Reception">
-                        <img src="./reception.jpeg.jpg"
-                            alt="Wedding Reception"
-                            class="event-image" loading="lazy">
-                        <span class="photo-hint" data-i18n="viewPhoto">VIEW PHOTO ⤢</span>
-                    </button>
-                    <p class="event-number">04</p>
-                    <h3 data-i18n="eventReception">Reception</h3>
-                    <p class="event-date">11 March 2027</p>
-                    <p class="event-time">11:00 AM</p>
-                </article>
-
+                
             </div>
         </section>
 
@@ -403,7 +408,7 @@
                 </p>
             </div>
 
-            <div class="qr-card reveal">
+            <div class="qr-card reveal" id="qr">
                 <div class="qr-frame">
                     <img id="invitationQR"
                         alt="QR code for Janardhanan and Ishwarya wedding invitation"
@@ -452,16 +457,7 @@
                     <option value="Yes" data-i18n="accept">Joyfully Accept</option>
                     <option value="No" data-i18n="decline">Regretfully Decline</option>
                 </select>
-
-                <label for="guestCount" data-i18n="guestCountLabel">Number of Guests</label>
-                <select id="guestCount" name="guestCount" required>
-                    <option value="1">1 Guest</option>
-                    <option value="2">2 Guests</option>
-                    <option value="3">3 Guests</option>
-                    <option value="4">4 Guests</option>
-                    <option value="5">5 Guests</option>
-                </select>
-
+              
                 <label for="message" data-i18n="messageLabel">Your Wishes for the Couple</label>
                 <textarea id="message" name="message"
                     placeholder="Write your wishes here..."></textarea>
@@ -502,7 +498,7 @@
         </section>
 
 
-        <footer>
+        <footer id="contact">
             <p>MADE WITH LOVE FOR JANARDHANAN & ISHWARYA</p>
             <p>11 MARCH 2027 · KARUR</p>
         </footer>
