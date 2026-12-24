@@ -1265,3 +1265,35 @@ body.tamil .hero-eyebrow {
         transform: none;
     }
 }
+#contact {
+    scroll-margin-top: 90px;
+}
+
+/* FORCE QR CODE AND CONTACT SECTION TO SHOW ON MOBILE */
+
+@media screen and (max-width: 720px) {
+
+    #qrCode,
+    #qrCode *,
+    .closing-section,
+    .closing-section * {
+        visibility: visible !important;
+    }
+
+    #qrCode .reveal,
+    .closing-section .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    #invitationQR {
+        display: block !important;
+        width: 190px !important;
+        height: 190px !important;
+    }
+
+    #downloadQR,
+    #whatsappContact {
+        display: inline-block !important;
+    }
+}
